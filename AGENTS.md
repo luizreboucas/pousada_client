@@ -1,8 +1,9 @@
 # Instruções do frontend
 
 - Trabalhar na branch `main`. Fazer commit local ao concluir cada etapa coerente,
-  com verificações e próximo passo em `docs/PROGRESS.md`. O responsável fornecerá
-  o remoto posteriormente; não criar remoto ou publicar por conta própria.
+  com verificações e próximo passo em `docs/PROGRESS.md`. O responsável autorizou
+  push normal para `https://github.com/luizreboucas/pousada_client.git`, branch `main`,
+  após cada etapa. Não usar force push nem sobrescrever trabalho remoto.
 - Stack e arquitetura: `README.md`. UI `Nome.tsx`; hook `useNome` em
   `Nome.model.tsx` quando usa TanStack ou precisa de TSX, e `Nome.model.ts` nos demais casos.
   Comportamento fica no model; transporte HTTP somente em `src/api/`.

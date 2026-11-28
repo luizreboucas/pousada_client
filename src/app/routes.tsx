@@ -1,9 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { PageState } from '../components/common/PageState/PageState';
 import { AuthPage } from '../pages/auth/AuthPage/AuthPage';
 import { ContextPage } from '../pages/auth/ContextPage/ContextPage';
 import { AppGate } from '../components/layout/AppGate/AppGate';
 import { UnavailablePage } from '../pages/common/UnavailablePage/UnavailablePage';
+import { ConversationsPage } from '../pages/conversations/ConversationsPage/ConversationsPage';
 
 export function AppRoutes() {
   return <Routes>
@@ -17,7 +17,7 @@ export function AppRoutes() {
     <Route path="/contexto" element={<ContextPage />} />
     <Route element={<AppGate />}>
       <Route index element={<Navigate to="/conversas" replace />} />
-      <Route path="/conversas" element={<PageState title="Caixa de entrada" description="Nenhuma conversa carregada." />} />
+      <Route path="/conversas" element={<ConversationsPage />} />
       <Route path="/reservas" element={<UnavailablePage />} />
       <Route path="/documentos" element={<UnavailablePage />} />
       <Route path="/assistente" element={<UnavailablePage />} />

@@ -16,7 +16,8 @@ regenera os tipos a partir do OpenAPI copiado. `node scripts/sync-prototype.mjs`
 os estilos e ícones originais de `recepcao.html` sem alterá-lo.
 
 O andamento, as verificações e o próximo passo estão em [docs/PROGRESS.md](docs/PROGRESS.md).
-Cada etapa é registrada em commit local na `main`; o remoto será fornecido posteriormente.
+Cada etapa é registrada em commit na `main` e enviada ao remoto
+`https://github.com/luizreboucas/pousada_client.git`, conforme autorização do responsável.
 
 ## 1. Decisões da stack
 

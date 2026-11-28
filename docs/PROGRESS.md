@@ -4,7 +4,8 @@
 
 Construir o frontend React/Vite/TypeScript do piloto com UI fiel a `recepcao.html`,
 TanStack nos hooks `.model`, API real e commits locais por etapa na branch `main`.
-O remoto será informado pelo responsável posteriormente.
+O responsável autorizou push de cada etapa para
+`https://github.com/luizreboucas/pousada_client.git`, branch `main`.
 
 ## Etapas
 
@@ -13,8 +14,8 @@ O remoto será informado pelo responsável posteriormente.
 | 0. Preservar contexto, protótipo e convenções | Concluída | Protótipo copiado sem alterações; OpenAPI conferido com o código atual da API. |
 | 1. Fundação Vite, contratos tipados e cliente HTTP | Concluída | `npm run check`: tipagem, lint, 8 testes e build aprovados. |
 | 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
-| 3. FE-002: caixa de entrada e atendimento | Próxima | Histórico, controle, envio e notas. |
-| 4. FE-003: documentos e assistente | Pendente | Conforme roadmap e contratos. |
+| 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
+| 4. FE-003: documentos e assistente | Próxima | Conforme roadmap e contratos. |
 | 5. FE-004: catálogo, agenda e reservas | Pendente | Conforme roadmap e contratos. |
 | 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
 
@@ -27,7 +28,8 @@ O remoto será informado pelo responsável posteriormente.
 - Os padrões do backend permitem `http://localhost:3000`; usar essa origem no Vite.
 - O protótipo usa dados simulados. Não portar esses dados para a aplicação real.
 - O HTML original está preservado em `recepcao.html` e em `referencias/backend/docs/recepcao.html`.
-- Não há remoto configurado. Não foi executado teste de ponta a ponta com provedores reais.
+- Remoto autorizado: `https://github.com/luizreboucas/pousada_client.git`, branch `main`.
+  Não foi executado teste de ponta a ponta com provedores reais.
 
 ## Como retomar
 
@@ -75,3 +77,28 @@ O link de salto não tinha estilo no HTML exportado e deslocava o layout em 21 p
 Agora fica oculto até receber foco. A primeira captura móvel também havia ocorrido
 durante a transição da lateral; a confirmação espera a posição final. Verificados:
 menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do viewport.
+
+## Checkpoint FE-002
+
+- Caixa de entrada com contatos, canais, busca local nas conversas carregadas, filas,
+  paginação e prévias consultadas pela API sem dados fictícios na aplicação.
+- Histórico paginado com polling, versão de controle, assumir/devolver, transferência,
+  encerrar/reabrir, notas internas, anexos de saída e download autenticado de mídia.
+- O rascunho preserva a chave da mesma intenção após falha de rede; conflito recarrega
+  o estado e mantém o texto. Respostas tardias após saída/troca de contexto são ignoradas.
+- Estados `queued`, `accepted`, `delivered`, `read`, `uncertain` e falhas têm rótulos distintos.
+- Capturas comparadas ao protótipo em 1440×900 e 390×844. CSS e ícones vêm do original;
+  diferenças de conteúdo refletem o contrato real. Corrigido contraste da mensagem humana
+  que herdava texto branco sobre fundo claro no CSS exportado.
+- Prova em navegador com fixture: assumir, resposta na fila, nota interna, devolver à IA,
+  lista e conversa móveis, detalhes com Escape e ausência de overflow horizontal.
+- `npm run check`: 19 testes, tipagem, lint e build aprovados.
+- Limites da verificação: transferência, anexos e paginação precisam de aceite com
+  backend real. Os provedores externos não foram chamados.
+- Lacunas do contrato: membros retornam IDs/perfil, sem nome/e-mail; o seletor de transferência
+  usa perfil e identificação curta. A lista de conversas não retorna prévia nem contagem
+  de não lidas; a prévia usa consulta limitada do histórico e não há contagem inventada.
+- A caixa de entrada é da empresa, conforme o endpoint de conversas; a seleção de pousada
+  não cria um filtro HTTP inexistente. Agenda/reservas usarão `property_id` explícito.
+- Próximo: FE-003 (documentos e assistente), depois FE-004 e FE-005. Antes de marcar o
+  piloto como aceito, executar os fluxos com API/worker e serviços reais configurados.
