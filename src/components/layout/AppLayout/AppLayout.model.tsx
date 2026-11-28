@@ -10,13 +10,13 @@ import { themeProperties } from '../../../utils/theme';
 
 const navigation = [
   { to: '/conversas', label: 'Conversas', icon: 'chat' as const, group: 'operation' },
-  { to: '/reservas', label: 'Reservas', icon: 'calendar' as const, group: 'operation' },
+  { to: '/reservas', label: 'Agenda', icon: 'calendar' as const, group: 'operation' },
   { to: '/documentos', label: 'Documentos', icon: 'book' as const, group: 'knowledge' },
   { to: '/assistente', label: 'Assistente', icon: 'agent' as const, group: 'knowledge' },
 ];
 
 export function useAppLayout() {
-  const { tenancy, session } = useServices();
+  const { tenancy, session, agents, conversations } = useServices();
   const snapshot = useSession();
   const scope = useScope();
   const location = useLocation();
@@ -27,6 +27,9 @@ export function useAppLayout() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const sidebar = useRef<HTMLElement>(null);
   const content = useRef<HTMLElement>(null);
+  const notificationMenu = useRef<HTMLDetailsElement>(null);
+  const agent = useQuery({ queryKey: [...scope.queryKey, 'agent'], queryFn: ({ signal }) => agents.get(scope.tenant.id, signal), staleTime: 30_000, refetchOnWindowFocus: false });
+  const notifications = useQuery({ queryKey: [...scope.queryKey, 'notifications'], queryFn: ({ signal }) => conversations.notifications(scope.tenant.id, signal), enabled: scope.authorization.permissions.read_conversations, refetchInterval: 30_000 });
   const brand = useQuery({ queryKey: [...scope.queryKey, 'branding'], queryFn: ({ signal }) => tenancy.branding(scope.tenant.id, signal), staleTime: 60_000 });
   useEffect(() => {
     // Versão zero é o padrão não personalizado do backend; a referência aprovada
@@ -36,10 +39,12 @@ export function useAppLayout() {
     for (const [key, value] of Object.entries(values)) document.documentElement.style.setProperty(`--${key}`, value);
     return () => { for (const key of Object.keys(values)) document.documentElement.style.removeProperty(`--${key}`); };
   }, [brand.data]);
-  useEffect(() => { content.current?.focus({ preventScroll: true }); }, [location.pathname]);
+  useEffect(() => {
+    if (content.current) { content.current.scrollTop = 0; content.current.focus({ preventScroll: true }); }
+  }, [location.pathname]);
   useEffect(() => {
     if (!mobileOpen) return;
-    const focusable = () => Array.from(sidebar.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)') ?? []);
+    const focusable = () => Array.from(sidebar.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), summary') ?? []).filter((node) => node.getClientRects().length > 0);
     focusable()[0]?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { setMobileOpen(false); menuButton.current?.focus(); }
@@ -55,7 +60,13 @@ export function useAppLayout() {
   const items = navigation.filter((item) => item.to !== '/conversas' || scope.authorization.permissions.read_conversations);
   const title = navigation.find((item) => location.pathname.startsWith(item.to))?.label ?? 'Configurações';
   return {
-    scope, items, title, collapsed, mobileOpen, menuButton, sidebar, content,
+    scope, operationItems: items.filter((item) => item.group === 'operation'), knowledgeItems: items.filter((item) => item.group === 'knowledge'), title, collapsed, mobileOpen, menuButton, sidebar, content, agent, notifications, notificationMenu,
+    unreadNotifications: notifications.data?.filter((item) => !item.read_at).length ?? 0,
+    openNotification: (conversationId: string | null) => {
+      if (notificationMenu.current) notificationMenu.current.open = false;
+      if (conversationId) navigate(`/conversas?conversa=${encodeURIComponent(conversationId)}`);
+      else navigate('/reservas');
+    },
     userName: snapshot.user?.name ?? '',
     initials: initials(snapshot.user?.name ?? ''),
     role: roleLabels[scope.authorization.membership.role],

@@ -28,7 +28,7 @@ export function useContextPage() {
     },
   });
   return {
-    snapshot, tenants, properties, tenantId, propertyId, selection,
+    snapshot, firstName: snapshot.user?.name.split(' ')[0] ?? '', tenants, properties, tenantId, propertyId, selection,
     error: selection.error ? errorMessage(selection.error) : '',
     selectTenant: (value: string) => { setTenantChoice(value); setPropertyChoice(''); selection.reset(); },
     selectProperty: (value: string) => { setPropertyChoice(value); selection.reset(); },

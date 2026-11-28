@@ -15,8 +15,8 @@ O responsável autorizou push de cada etapa para
 | 1. Fundação Vite, contratos tipados e cliente HTTP | Concluída | `npm run check`: tipagem, lint, 8 testes e build aprovados. |
 | 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
 | 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
-| 4. FE-003: documentos e assistente | Próxima | Conforme roadmap e contratos. |
-| 5. FE-004: catálogo, agenda e reservas | Pendente | Conforme roadmap e contratos. |
+| 4. FE-003: documentos e assistente | Implementação principal verificada; aceite real pendente | `npm run check`: 20 testes, tipagem, lint e build. Cadastro, processamento/publicação e configuração/simulação/ativação verificados em navegador com API sintética. |
+| 5. FE-004: catálogo, agenda e reservas | Próxima | Implementar catálogo e tarifas antes de agenda e operações de reserva. |
 | 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
 
 ## Verificado
@@ -102,3 +102,46 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
   não cria um filtro HTTP inexistente. Agenda/reservas usarão `property_id` explícito.
 - Próximo: FE-003 (documentos e assistente), depois FE-004 e FE-005. Antes de marcar o
   piloto como aceito, executar os fluxos com API/worker e serviços reais configurados.
+
+## Checkpoint FE-003
+
+- Documentos: listagem e paginação, busca por título/categoria, texto ou upload,
+  escopo empresa/pousada, nova versão, leitura dos trechos e histórico, publicação,
+  retirada, recuperação de falhas e download privado do original.
+- Processamento e publicação são estados separados. A publicação usa a revisão e
+  a versão esperadas e mantém a chave da intenção. Um `202` não vira publicado na UI.
+- Busca no conhecimento mostra fontes, conflitos e recuperação incompleta retornados.
+- Assistente: configuração versionada, regras e perfil público de IA, simulação da
+  versão salva, fontes da resposta, encaminhamento, ativação confirmada e pausa.
+- A simulação reutiliza a chave após falha de rede; o novo teste verifica que não há
+  nova intenção para a mesma pergunta/versão/pousada. Falta de runtime não vira resposta fictícia.
+- Cabeçalho apresenta o estado real do assistente e consulta pendências; não inventa
+  trial/assinatura. Troca de pousada e saída ficam no menu da conta, mantendo o rodapé
+  visual da lateral. O item de navegação é `Agenda`, como no render final do protótipo.
+- Corrigida a largura móvel: elementos ocultos para leitores de tela em células de
+  tabela não ampliam mais o documento. A tabela mantém seu próprio scroll horizontal.
+- Transformações de navegação, nome e listas de versões/trechos ficam nos models.
+- QA com API sintética: criar texto, observar fila, aguardar revisão, solicitar publicação,
+  observar publicação pendente antes de concluída, salvar configuração, testar com fonte,
+  confirmar ativação e observar atualização do cabeçalho. Capturas desktop/celular aprovadas.
+- `npm run check`: 20 testes, tipagem, lint e build aprovados. Dados e tokens sintéticos
+  foram conferidos como ausentes do bundle de produção.
+- Não foram chamados LLM, embeddings, Twilio nem serviços de e-mail reais. Upload,
+  novas versões, falhas/retirada e permissões precisam do aceite integrado com o backend.
+
+## Próxima retomada: FE-004
+
+1. Implementar a camada `api/catalog/` e `api/reservations/` usando o OpenAPI existente.
+2. Começar por categorias, acomodações/recursos e serviços; depois fotos, tarifas e políticas.
+3. Implementar agenda e disponibilidade com `tenant_id` e `property_id` explícitos,
+   respeitando datas de estadia e instantes com fuso para horários.
+4. Implementar bloqueios, solicitações, prévia e criar/confirmar/alterar/cancelar reserva.
+   Respostas `202` exigem consultar a operação, mantendo a mesma chave em nova tentativa.
+5. Conferir conflito/capacidade, preservação de reserva se comunicação falhar, desktop/celular
+   e permissões antes de commit e push na `main`.
+6. Seguir com FE-005: perfil, equipe/convites, marca, suporte e fluxos próprios de
+   exportação/encerramento. `/reservas` e `/configuracoes` ainda exibem indisponibilidade.
+
+Para executar: `npm ci` (se necessário), `npm run dev`, abrir `http://localhost:3000`.
+A API deve estar disponível na origem de `.env.example` e a conta deve estar ativada.
+Recarregar o navegador pede novo login porque o token é mantido somente em memória.
