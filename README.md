@@ -2,7 +2,21 @@
 
 Decisões registradas em 28/11/2026 para iniciar o repositório próprio do painel web.
 Este pacote reúne o contexto do produto, as referências visuais e as convenções de
-implementação. A aplicação React será criada no novo repositório; esta entrega é documental.
+implementação. A aplicação React está sendo implementada nesta raiz.
+
+## Executar e retomar
+
+Requer Node.js 22.12 ou superior. Execute `npm ci` e `npm run dev`; o frontend abre em
+`http://localhost:3000`, origem prevista nos padrões de CORS do backend. A API usa
+`http://127.0.0.1:8000` por padrão; configure `VITE_API_BASE_URL` conforme `.env.example`
+para outra origem, sem acrescentar `/api/v1`. Nenhuma variável `VITE_*` pode conter segredos.
+
+Use `npm run check` para tipagem, lint, testes e build. `npm run contracts:generate`
+regenera os tipos a partir do OpenAPI copiado. `node scripts/sync-prototype.mjs` extrai
+os estilos e ícones originais de `recepcao.html` sem alterá-lo.
+
+O andamento, as verificações e o próximo passo estão em [docs/PROGRESS.md](docs/PROGRESS.md).
+Cada etapa é registrada em commit local na `main`; o remoto será fornecido posteriormente.
 
 ## 1. Decisões da stack
 
