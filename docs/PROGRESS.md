@@ -12,8 +12,8 @@ O remoto será informado pelo responsável posteriormente.
 | --- | --- | --- |
 | 0. Preservar contexto, protótipo e convenções | Concluída | Protótipo copiado sem alterações; OpenAPI conferido com o código atual da API. |
 | 1. Fundação Vite, contratos tipados e cliente HTTP | Concluída | `npm run check`: tipagem, lint, 8 testes e build aprovados. |
-| 2. FE-001: sessão, acesso, contexto e layout | Próxima | Login e seleção de empresa/pousada com API real. |
-| 3. FE-002: caixa de entrada e atendimento | Pendente | Histórico, controle, envio e notas. |
+| 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
+| 3. FE-002: caixa de entrada e atendimento | Próxima | Histórico, controle, envio e notas. |
 | 4. FE-003: documentos e assistente | Pendente | Conforme roadmap e contratos. |
 | 5. FE-004: catálogo, agenda e reservas | Pendente | Conforme roadmap e contratos. |
 | 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
@@ -48,3 +48,23 @@ O remoto será informado pelo responsável posteriormente.
 - A identidade final do protótipo é azul (`firstDeliveryTheme`), aplicada pelo JavaScript;
   os tokens iniciais verdes não representam o resultado final apresentado ao cliente.
 - Próximo: sessão, login/ativação/recuperação, seleção de contexto e layout responsivo.
+
+## Checkpoint FE-001
+
+- Login, solicitação de ativação/recuperação, confirmação de senha e aceite de convite.
+- Rotas dos links reais de e-mail suportadas: `/auth/activation/confirm`,
+  `/auth/recovery/confirm` e `/invitations/accept`, com `?token=`.
+- Seleção somente de empresas/pousadas retornadas pela API e autorização explícita
+  por `/context`; identidade e contexto são revalidados periodicamente.
+- Sessão em memória, expiração por `expires_in`, saída com tentativa de revogação,
+  limpeza integral de cache/contexto e bloqueio de respostas tardias.
+- Navegação lateral, cabeçalho, foco de conteúdo, teclado do menu móvel e suporte a
+  identidade personalizada já salva. A versão zero usa a referência visual aprovada.
+- Verificado em navegador: login inválido/sucesso, seleção automática dos únicos
+  vínculos, entrada no painel, capturas 1440×900 e 390×844, sem overflow horizontal
+  e sem chaves em localStorage. API usada: fixture de QA, nunca o backend real.
+- Capturas locais ignoradas pelo Git em `output/playwright/fe001-*.png`.
+- As áreas de reservas/documentos/assistente/configurações mostram indisponibilidade
+  até seus incrementos; não simulam dados ou operações.
+- Falta aceite contra backend real com conta ativada e operação dos provedores.
+- Próximo: FE-002, preservando exatamente a composição final da caixa de entrada.

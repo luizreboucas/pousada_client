@@ -1,0 +1,23 @@
+import { createContext, useContext } from 'react';
+import { createHttpClient } from '../api/http-client';
+import { createIdentityApi } from '../api/identity/identity.api';
+import { createTenancyApi } from '../api/tenancy/tenancy.api';
+import { config } from './config';
+import { createQueryClient } from './query-client';
+import { SessionStore } from './session/session-store';
+
+export function createServices() {
+  const queryClient = createQueryClient();
+  const session = new SessionStore(queryClient);
+  const http = createHttpClient({ baseUrl: config.apiBaseUrl, getAuth: session.getAuth, onUnauthorized: session.expire });
+  return { queryClient, session, http, identity: createIdentityApi(http), tenancy: createTenancyApi(http) };
+}
+
+export type Services = ReturnType<typeof createServices>;
+export const ServicesContext = createContext<Services | null>(null);
+
+export function useServices() {
+  const services = useContext(ServicesContext);
+  if (!services) throw new Error('ServicesProvider não encontrado.');
+  return services;
+}
