@@ -68,3 +68,10 @@ O remoto será informado pelo responsável posteriormente.
   até seus incrementos; não simulam dados ou operações.
 - Falta aceite contra backend real com conta ativada e operação dos provedores.
 - Próximo: FE-002, preservando exatamente a composição final da caixa de entrada.
+
+### Ajuste após a inspeção visual
+
+O link de salto não tinha estilo no HTML exportado e deslocava o layout em 21 px.
+Agora fica oculto até receber foco. A primeira captura móvel também havia ocorrido
+durante a transição da lateral; a confirmação espera a posição final. Verificados:
+menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do viewport.
