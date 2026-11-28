@@ -1,0 +1,13 @@
+# Data model — IMP-007
+
+Valores/limites técnicos detalhados em contracts/. Todo registro catalog tem idUUID,tenant_id,property_id,version>=1,created_atUTC,updated_atUTC; UQ(tenant_id,id) e (tenant_id,property_id,id), FK composta propriedade. Status OfferStatus available/future/unavailable/archived. Dinheiro bigint em minor units, moeda3maiúsculas; datas de vigência [from,until).
+
+- resource_types: name,kind room/chalet/space,description,amenities[AmenityFact],pricing_mode fixed/quote,status.
+- resources: resource_type_id opcional,code único na pousada,name,description,amenities,occupancy_basis stay_date/time_slot,allocation_mode exclusive/shared,capacity>0,guest_capacity>0 opcional,status. Exclusive exigecapacity1. Tipo/resource/serviço/mídia devem pertencer à mesma pousada por FKs compostas.
+- services: name,kind day_use/meal/coffee/event/other,description,requires_human,requires_schedule,requires_advance_payment,inventory_resource_id opcional,pricing_mode fixed/quote,status. Pool de serviço é shared e da própria pousada.
+- rate_rules: resource_type_id ou service_id exatamente um,price_unit night/hour/person/booking,amount_minor0..2^63-1,currency,valid_from date?,valid_until date?,status draft/published/archived. Sem priority/conditions v1. Writes publicadas verificam sobreposição por alvo/unidade/moeda sob mesmo locktenant.
+- catalog_policies: code1..80,content1..20000,resource_type_id/resource_id/service_id no máximo um(NULLs=geral),valid_fromUTC?,valid_untilUTC?,status draft/published/archived. Mesma chave/escopo publicado não pode sobrepor período. Texto não vira regra financeira implícita.
+- commercial_media: file_id,resource_type_id/resource_id/service_id no máximo um(NULLs=geral),caption<=500,is_illustrative obrigatório,status draft/published/archived,valid_fromUTC?,valid_untilUTC?. FKfile tenant composta; não copiar bytes nem apagar arquivo ao arquivar associação.
+- property_profiles(tenancy): tenant_id/property_id PKcomposta,description<=10000,address<=2000,latitude/longitudeDecimal7casas opcionais em par,phone<=80,email<=320,website<=2048,opening_hours<=2000,amenities[AmenityFact],version>=1,updated_by_membership_id e updated_atUTC. FK composta de property/autor. Ausência de row=perfil vazio versão0. Nome/fuso permanecem em Property e são atualizados pela operação tenancy na mesma transação; slug/id/tenant/status preservados.
+
+AmenityFact compartilhado: name1..120,statusavailable/future/unavailable, até64fatos por entidade sem nomes repetidos casefold. Sem futuros dados financeiros ou alocações. Archive mantém IDs/referências e versões; auditoria existente registra cada mudança, sem conteúdo privado bruto em detalhes/logs.

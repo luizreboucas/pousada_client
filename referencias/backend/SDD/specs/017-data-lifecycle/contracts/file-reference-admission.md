@@ -1,0 +1,14 @@
+# US27 — admissão de novos vínculos a File
+
+Implementado0042:novoslinksoumudançatenant/File(ouoriginanexocomFile)exigemRC eFileFORUPDATE
+atualREADY/deleted_atNULL/purposecompatível. Logo=brand_logo,mídia=commercial_media,
+versão=knowledge,anexocommercial=commercial_media,received/upload=message_attachment.
+Erro23514fixo semPII;lockatéCOMMIT/rollback caller. NULL/UPDATEsemponteiro não revalida
+histórico;CHECK/FKsexistentespermanecem. Semrota/DTO/portentidadenova,semFilepurge.
+GuarddeFileestadofuturoaindaprecisarecheckrefs sobmesmolock;admitirlinknãocertifica
+queseupayload estárevogado/retido. DDLNOWAITRC/semalterardados ouguards0041anteriores.
+
+
+Funçãoprotect_file_reference_admission/4triggerszz;ordemremoved_knowledge_version antes
+File,semTenantlockdepoisFile. Códigos23514fixosfile_reference_requires_read_committed/
+file_reference_admission_denied,semPII. Upgrade/downgrade0042preservamdados/OIDs0041/0037.

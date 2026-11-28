@@ -1,0 +1,93 @@
+{
+  "title": "A pousada já está dentro da conta",
+  "question": "Compare a primeira tela de trabalho da Manu. Escolher uma direção visual não fecha os casos de uso nem inicia a implementação completa.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Clareza contextual",
+      "kicker": "ATENDIMENTO E FONTES",
+      "lineage": "Clareza de legendas e sinalização de exposições, aplicada a uma interface de trabalho.",
+      "thesis": "A conversa, a informação consultada e o próximo passo aparecem juntos.",
+      "palette": ["#f5f5ef", "#172f29", "#dbdfd5", "#b96941"],
+      "materials": ["marfim", "tipografia legível", "hierarquia por espaço"],
+      "viewport": "Rail de navegação, lista de conversas, atendimento central e fontes à direita.",
+      "risk": "Pode parecer mais formal; quatro áreas exigem adaptação cuidadosa no celular.",
+      "raised": [
+        {"from": "Notas de margem", "raise": "Cada decisão deve ser ligada à fonte e à ação que a equipe pode verificar."},
+        {"from": "Lista de etapas", "raise": "A passagem de IA para humano deve ser um estado visível e inequívoco."}
+      ],
+      "html": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/assigned.html",
+      "comp": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "label": "Recepção próxima",
+      "kicker": "MINHA RECOMENDAÇÃO",
+      "lineage": "Papelaria de hospitalidade e atendimento pessoal, traduzidos em controles familiares.",
+      "thesis": "A dona encontra a conversa e o que precisa fazer sem estudar um painel.",
+      "palette": ["#f5f1e9", "#173d32", "#ffffff", "#b46142"],
+      "materials": ["pedra clara", "verde profundo", "superfícies leves"],
+      "viewport": "Conversas em destaque, filtro de pendências e ficha compacta do hóspede.",
+      "risk": "É mais familiar e menos distinta; a agenda recebe menos destaque na entrada.",
+      "html": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/model-pick.html",
+      "comp": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-timetable",
+      "label": "Agenda em foco",
+      "verdict": "competitive",
+      "lineage": "Ritmo tipográfico e leitura de horários, com navegação e controles web convencionais.",
+      "thesis": "A disponibilidade e a solicitação do hóspede organizam o trabalho.",
+      "palette": ["#f0e9d7", "#2c332d", "#1b4a3b", "#b44633"],
+      "materials": ["marfim dourado", "dados alinhados", "estados por texto e cor"],
+      "viewport": "Agenda ampla com recursos e datas; conversa vinculada aparece no painel lateral.",
+      "case": "Muito forte para a rotina de reservas; explica menos a base documental da IA.",
+      "risk": "Pode dar a impressão de que a agenda e a confirmação autônoma já estão disponíveis no piloto.",
+      "html": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/challenger-timetable.html",
+      "comp": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/challenger-timetable.png",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack.webp"
+    },
+    {
+      "id": "challenger-reference",
+      "label": "Notas de margem",
+      "verdict": "declined",
+      "lineage": "Edições anotadas e informação de referência.",
+      "thesis": "Documentos e observações acompanham o atendimento com precisão.",
+      "palette": ["#f4eddd", "#252724", "#b44735"],
+      "materials": ["papel claro", "anotações", "linhas discretas"],
+      "viewport": "Atendimento com duas áreas de referência de densidade semelhante.",
+      "case": "Menor identificação com a rotina da pousada e menor clareza da ação comercial.",
+      "kept": "Rastreabilidade visível entre resposta, fonte e ação.",
+      "risk": "Pode parecer uma ferramenta de revisão de documentos.",
+      "hero": "https://impeccable.style/worlds/cards/rw-centre-rail-reference-setting-hero.webp"
+    },
+    {
+      "id": "challenger-tracklist",
+      "label": "Lista de etapas",
+      "verdict": "declined",
+      "lineage": "Sequências curtas de atividades com duas fases claramente separadas.",
+      "thesis": "O atendimento avança de etapa em etapa com uma tarefa por vez.",
+      "palette": ["#f8f8f3", "#294d7b", "#b7b8ad", "#a56336"],
+      "materials": ["azul de anotação", "sequência", "marcações de progresso"],
+      "viewport": "Uma sequência linear de atendimento com contexto reduzido.",
+      "case": "Menor identificação e clareza para quem atende várias conversas simultâneas.",
+      "kept": "Passagem explícita do controle da IA para a equipe.",
+      "risk": "Pode engessar conversas que não seguem uma sequência única."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": true},
+  "canon": true,
+  "canonCard": {
+    "label": "Painel SaaS convencional",
+    "thesis": "Navegação lateral, indicadores de resumo e acesso aos módulos.",
+    "palette": ["#f7f8fa", "#1f2937", "#365fce"],
+    "materials": ["superfícies neutras", "grade", "resumos"],
+    "viewport": "Visão geral antes das conversas, com agenda e pendências abaixo.",
+    "risk": "Ajuda a reconhecer o tipo de produto, mas demonstra menos o atendimento no primeiro olhar.",
+    "html": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/canon.html",
+    "comp": "/Users/luizreboucas/projects/agentes_pousada/.impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}

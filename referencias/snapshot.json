@@ -1,0 +1,1324 @@
+{
+  "repository": "https://github.com/luizreboucas/agente_pousada",
+  "baseline_commit": "71d8a85b5b6ac22ec81acaae84cb2a92d268a187",
+  "prepared_on": "2026-11-28",
+  "note": "Baseline do código antes da preparação. Documentos incluem as decisões frontend desta entrega. Cópias de consulta, sem .git, segredos locais ou implementação Python.",
+  "files": [
+    {
+      "path": ".impeccable/build-redesign.py",
+      "sha256": "09ed0c2cf48e1c0b0d1eac9bbc1af3e01665b392fd361321a497822163c48b5f"
+    },
+    {
+      "path": ".impeccable/decisions/operator-options.json",
+      "sha256": "b25f3b6837e30b3488d89092ed2a95a105611cac934c3ccbdfeda058daa067aa"
+    },
+    {
+      "path": ".impeccable/first-source.css",
+      "sha256": "e16bd91a1371018fadcb8060f37fb6dae00c0c1e0280ff9ee6fdcd474e8641ac"
+    },
+    {
+      "path": ".impeccable/first-source.js",
+      "sha256": "3d4241cdfcf36ac21ac89e1823168a2e31bda34d4beb431a4d9143ee34f65ae4"
+    },
+    {
+      "path": ".impeccable/mocks/decision/assigned.html",
+      "sha256": "870380a56ab2338272f50ad94040ac9785577ef5e4cf88b2ffd57892bc2e78c8"
+    },
+    {
+      "path": ".impeccable/mocks/decision/canon.html",
+      "sha256": "74b0f19ec80ecbc39d0634df9a9e443e945f9387dd7e708ea4d148e852786e81"
+    },
+    {
+      "path": ".impeccable/mocks/decision/challenger-timetable.html",
+      "sha256": "3e0038f46021f2ba81eff7924281baba9292e490b142caac2b8f6980db46cd22"
+    },
+    {
+      "path": ".impeccable/mocks/decision/model-pick.html",
+      "sha256": "8584cc06410b0080dee62a4f82e880fd47c8e1036f8a99a7f6cdde8f04f625e9"
+    },
+    {
+      "path": ".impeccable/redesign-brief.md",
+      "sha256": "edf91f917f2112d8692f338be8a668014e0ae241c4e99a3aa51efa66fb64cc5f"
+    },
+    {
+      "path": ".impeccable/redesign-ui.js",
+      "sha256": "f3f7c520589b90117a74702c2626d154c6e09e68ef6cdedc7185f8525fb1c917"
+    },
+    {
+      "path": ".impeccable/redesign.css",
+      "sha256": "06b24a91a694df6370a4006ae8e83205050422a5a2281e6a1bcaed272dcfb99c"
+    },
+    {
+      "path": ".impeccable/surfaces/recepcao-html.md",
+      "sha256": "c3fb1ed3e2240e0dc05fab6319efb709d698379eac63d145a9d1b2f490c7e476"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "5484fa8bd8739d9568b89bee4b5cfe0e8b3f7ff6a425f4b0e2017d5456178166"
+    },
+    {
+      "path": "SDD/.agents/skills/pousada-implementation/SKILL.md",
+      "sha256": "087b64c8627cb98d73cd17643037144f6398130f7ee28a0df319cf3ee3825f91"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-analyze/SKILL.md",
+      "sha256": "0b3261b13cc33537f24b3e1f6d5320694c348302c385d0046dc6b958cf2db6cb"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-checklist/SKILL.md",
+      "sha256": "7ac5cba31a27151a1a7b73f691bd478d42750ce2dd734701a07eb0e235ffbd94"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-clarify/SKILL.md",
+      "sha256": "f6acfbc82c96c0d91b2429fd0b51ce7df7f94b003d1b73acc54470d48bcc455e"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-constitution/SKILL.md",
+      "sha256": "b2a6a979ef7511812b60cde4adb6f1c4a8b1b57314ea2f1861ebc3f4796bf377"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-converge/SKILL.md",
+      "sha256": "5859c9780ddc012f600e7d35a5691e032fe05861296f226b5665a0ec03135ccd"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-implement/SKILL.md",
+      "sha256": "848a5c9eff7b99e348927cbde6c35378de9fea3fd317941f58fa0b0b79301eec"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-plan/SKILL.md",
+      "sha256": "db2406adfa50103fc04ca8109ac934cd715086fba64365fb404630a88c62bda5"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-specify/SKILL.md",
+      "sha256": "a505028de7f6489878696d6656c7d057f3a66119ebb8c0cc82d69fabb7b344ff"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-tasks/SKILL.md",
+      "sha256": "1086d7885df1188d00e7d5eb4715e678b4340b893e8f24ae748d823b13599a56"
+    },
+    {
+      "path": "SDD/.agents/skills/speckit-taskstoissues/SKILL.md",
+      "sha256": "e149b5b337bfaf1d232af7304916bbe75f357c67c271f5e753f7a0179de240b1"
+    },
+    {
+      "path": "SDD/.specify/.gitignore",
+      "sha256": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
+    },
+    {
+      "path": "SDD/.specify/init-options.json",
+      "sha256": "8f010bbae6e2fe895820934834503ae9c24a4584e5c749c3473b97baa2c6d93e"
+    },
+    {
+      "path": "SDD/.specify/integration.json",
+      "sha256": "ffcf986c998297a2674f17127479eaa1317a1aeae30c64da989141e9ef35c25f"
+    },
+    {
+      "path": "SDD/.specify/integrations/codex.manifest.json",
+      "sha256": "ce68840aa60f35ba77e3eda0af59a3a466e76478e244a5a42c4cc4a09f32aad8"
+    },
+    {
+      "path": "SDD/.specify/integrations/speckit.manifest.json",
+      "sha256": "33a72933098db1be0bf74d8c7bcc7e4411a99fccd07e6794660f29e0ad9f614d"
+    },
+    {
+      "path": "SDD/.specify/memory/.constitution-template.json",
+      "sha256": "8fc4b39294bae0c10d59547ad7d415b6f0e890d656cbf7171dd567f4e9054711"
+    },
+    {
+      "path": "SDD/.specify/memory/constitution.md",
+      "sha256": "9e251d3607631c0d9537874876089c68b52f40fde5fc0f55c13d0a6168dbccc4"
+    },
+    {
+      "path": "SDD/.specify/scripts/bash/check-prerequisites.sh",
+      "sha256": "47cddf0ee476a1a5201927260666364490b7c602a52fdd8466160802925f995b"
+    },
+    {
+      "path": "SDD/.specify/scripts/bash/common.sh",
+      "sha256": "e3f72d571b8d27088a0aa6a96068eb6583175fbfa7a48bad465be62b9898f09c"
+    },
+    {
+      "path": "SDD/.specify/scripts/bash/create-new-feature.sh",
+      "sha256": "972f03ed8ca5ee17b7baad6d56d821d46269d77abc337496beafb0fe85a725f2"
+    },
+    {
+      "path": "SDD/.specify/scripts/bash/resolve-template.sh",
+      "sha256": "829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7"
+    },
+    {
+      "path": "SDD/.specify/scripts/bash/setup-plan.sh",
+      "sha256": "d378ec66ba20d2da01c71dad8935062c1c27f0bba890be9a6d3dda52ea056a4e"
+    },
+    {
+      "path": "SDD/.specify/scripts/bash/setup-tasks.sh",
+      "sha256": "0350b2def158c4dc333cd888fc5a3b10785b3d5c2cf936f93e910242ea9d507d"
+    },
+    {
+      "path": "SDD/.specify/templates/checklist-template.md",
+      "sha256": "70bbc48e884fab372ffb09e83e78ff983e28b69caebf8cd9964a02b6836683ac"
+    },
+    {
+      "path": "SDD/.specify/templates/constitution-template.md",
+      "sha256": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3"
+    },
+    {
+      "path": "SDD/.specify/templates/plan-template.md",
+      "sha256": "a828ad6206526574ab3fc99be6d0154588cb1c9774c5919d71b81ab5b2dbffa0"
+    },
+    {
+      "path": "SDD/.specify/templates/spec-template.md",
+      "sha256": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e"
+    },
+    {
+      "path": "SDD/.specify/templates/tasks-template.md",
+      "sha256": "b0f527d41e546af0c31903e04f9b20965b6b497b573792198f663a64ce128863"
+    },
+    {
+      "path": "SDD/.specify/workflows/speckit/workflow.yml",
+      "sha256": "177761c5e7df28126beea043b5cb45aeaf7958090c022dc11ac71399422fcfbc"
+    },
+    {
+      "path": "SDD/.specify/workflows/workflow-registry.json",
+      "sha256": "cd2ce68cd8bd05f1c058ee173f89341e3306809c7843c64b4791d499b5fc51c7"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/checklists/requirements.md",
+      "sha256": "47975f50d4bf2d7bdab363cb675741624814d451a100dc3acaf2453e785acc9b"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/contracts/http.md",
+      "sha256": "3452811f63f62280d2ebbb3497226a158f0abd020135cbb1fe3fa324a38a8407"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/data-model.md",
+      "sha256": "9426fab8968ac126100549b2b1e7f0462564ae992bdb1d98ceddf9bda2d97b45"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/plan.md",
+      "sha256": "76efecaf05c111c6effe3fdd88bf9e801912caec57e5ac3c8129a0aa99a5825b"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/quickstart.md",
+      "sha256": "46969e02a7a8291f830e85c6d91c25277ea8628a06ffd5dfc9e9722c5f4bb7e8"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/research.md",
+      "sha256": "21e8134f8e3519c4ba58a55247e07aebd3dcb34c6b7647fd41b5360b48c33d70"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/spec.md",
+      "sha256": "468ae4502af44ece4904ad58b3421f1d20844723ca5465e3fdeef3c52714aacb"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/tasks.md",
+      "sha256": "51e411810824bdad78bffeab26636c1f6b26b18f682eea06c929cb232e5ca737"
+    },
+    {
+      "path": "SDD/specs/001-backend-foundation/verification.md",
+      "sha256": "696d3f130a9e7dac50d207baa080df28919f2cb2e48c6ca11798a4b98e25d2d3"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/checklists/requirements.md",
+      "sha256": "0671beb1251ebbd9b51f7cc414cd01aa41887e4c497b5d4677ce8aaa15f5f826"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/contracts/transaction.md",
+      "sha256": "0699334c5f4374537268b4602fe340647cbc8e63cba388df9f2caba9e9eb8455"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/data-model.md",
+      "sha256": "426079faab962862e43430336d2c1298f135bc714e562022bc7a794ceb616c3c"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/plan.md",
+      "sha256": "d83d94e3291f5654ac19d26513405268d66bb41e665b3c6d45743ce4c4a25660"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/quickstart.md",
+      "sha256": "dfda9a8668d9949476ddf8bc22f666e74397912403fe77382c77b1f9227fe6a7"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/research.md",
+      "sha256": "45e740b60b4fd53e27fd37e8b3eeb5ec90fb385331aea18a82e8cd47d11b8bab"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/spec.md",
+      "sha256": "f4476d4053ac08e32b9de27f7ed4eb5e374686f67f598bec21ee9fb080b0cb97"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/tasks.md",
+      "sha256": "a086fd24f11f9e89eabaef2702cc3d6e942a8626c73e6b897afcd5fa590839ad"
+    },
+    {
+      "path": "SDD/specs/002-persistence-uow/verification.md",
+      "sha256": "ed23cd0d4914542c77c3d574fda713fcc614c5c642c1035441c3dbaebde1b5e9"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/checklists/requirements.md",
+      "sha256": "4646ef20a1120e6f2b1fe57e9f46d2fbaba1e11ac717f4ec5ff0feba404fa591"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/contracts/provisioning.md",
+      "sha256": "b58216031cbb95b5d71028f8d0d2bef5e93449fbd0feee32e79bb3821caecdca"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/data-model.md",
+      "sha256": "caa1c4cdb5e2266cad85cc8cb0d609fc7cec680a5be29f1c823272ced9de9ec9"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/plan.md",
+      "sha256": "85ab51e604b1fa0d8c8124bc778923526bf86a9b0014681ff866d7b8e913de42"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/quickstart.md",
+      "sha256": "9cc667e6b3a92e59acaae8101b1b925af8dfa10f2f626167ec3a4ee404ff84af"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/research.md",
+      "sha256": "60331ab92554314a0e0219bf9a7fc60da520e514ccfdee46f0746bfb821053b2"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/spec.md",
+      "sha256": "c84be31b3721b957207bb3ac6c2f2a4f8e5a77220042337af13e6cd212fc62f4"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/tasks.md",
+      "sha256": "461c27cdf37b7da53ea0e22eefdcdf7643e7e23ea570ffc1d6642f56cae84afd"
+    },
+    {
+      "path": "SDD/specs/003-pilot-provisioning/verification.md",
+      "sha256": "fb644d23a601a320178972320fe03a96e11c6f157b0fca04c87451a677cfc76c"
+    },
+    {
+      "path": "SDD/specs/004-access-team/checklists/requirements.md",
+      "sha256": "31035f73ae826c416b79cde3790497e8cbd047ad3d70ea8f31e971f3243e3cc8"
+    },
+    {
+      "path": "SDD/specs/004-access-team/contracts/http.md",
+      "sha256": "fe5960b3ad443522d7eb748e62a2498f3132096b2482033cccf6735e85e8e01e"
+    },
+    {
+      "path": "SDD/specs/004-access-team/data-model.md",
+      "sha256": "79eb73b20ff9decb3ef7409e3cb86eb66fd1324ff102ef6d57253df495415832"
+    },
+    {
+      "path": "SDD/specs/004-access-team/plan.md",
+      "sha256": "87ebc14ed3c7bb953c285b859a3e14d04eb72ecf41f4c6ff9d92729c0ee09252"
+    },
+    {
+      "path": "SDD/specs/004-access-team/quickstart.md",
+      "sha256": "cebb0f50642e3bd3432ea4bb3185e1ea1f6a38d25f91b49ecc6642a864810481"
+    },
+    {
+      "path": "SDD/specs/004-access-team/research.md",
+      "sha256": "c6f5a31c3065510c144425aea499420b5016a9147cd93206ff0da20d7646ee53"
+    },
+    {
+      "path": "SDD/specs/004-access-team/spec.md",
+      "sha256": "f11b2a092fbd3b3ab1122df740e099f515297235d9c88f9c69a6a017a5997756"
+    },
+    {
+      "path": "SDD/specs/004-access-team/tasks.md",
+      "sha256": "c53a66c8e41ea60248bcfae228c95f7c613a07843bda55883d78ea94c7fa63e0"
+    },
+    {
+      "path": "SDD/specs/004-access-team/verification.md",
+      "sha256": "f0a70563f032d3bb70ab433a21e564755f43b21b65d2fbf490282a6cf6eea3e5"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/checklists/requirements.md",
+      "sha256": "a2263faf65e03e8df2e5162de1658c8440b944911e87b33c9a2ef02458730ec5"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/contracts/processing.md",
+      "sha256": "f10dc3209b84c6a13f9abe8ac17a927e0aa46a99d76ef09572064248cd44ae63"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/data-model.md",
+      "sha256": "48c1d3665c43ab54788b8d2cf08877fa5bf2b685df1dd1ff7d5c04927ddbd1c5"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/plan.md",
+      "sha256": "34489f231d7e52e346054d176b32ee8c1b97179d7d39fa64c3b36aab4d1ab5f5"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/quickstart.md",
+      "sha256": "366eb5b0d99c28e8890967838f85dccca1a2f4489a270082bee949d7817806cc"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/research.md",
+      "sha256": "2d97946cfcb84656d8dabf9bc72a9afae045feba52e951f08528f6eb3ddf892d"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/spec.md",
+      "sha256": "065dac52d72f9c8c78799689013c1ed95fa0dd1508e592b53fcd2079b4241686"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/tasks.md",
+      "sha256": "acdfce4c06877c59b09d8d5523b37a4ef2829c183d3df3b9e147e052ac4d719c"
+    },
+    {
+      "path": "SDD/specs/005-durable-events/verification.md",
+      "sha256": "24e0c8440d8939fe5d08f6cf07ce6542aac57aa8f305d931cc8e7f8c17b6b35c"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/checklists/requirements.md",
+      "sha256": "8f201cc57ac7516e95bc540bee8c283795b87533e1605f2151bc09708bc09942"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/contracts/files-branding.md",
+      "sha256": "0ef25882e086e90487043b8691e63ee85961d96a71d1ca6bc891139e0cf4b725"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/data-model.md",
+      "sha256": "0c5e0cd7f5034e5a78f7d6e7abeee8e201e3610f339238733bebf80f06688f9e"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/plan.md",
+      "sha256": "e5f63f2951b741e4f09606528c2295ec01186f98631907aa6445cf92f0c1fd46"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/quickstart.md",
+      "sha256": "58a4c7cf8ae23029f974e20eaee452c20a62f557172b097ba55c3a4826c3e68e"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/research.md",
+      "sha256": "f4cfdb2f5c53af51415101ac60dcad7a1d5da42436d64a8634a413136d0c654b"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/spec.md",
+      "sha256": "aef1ba544eb34dc872d04d80268370df643018c401b2ebb808cb967fa12ca2fe"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/tasks.md",
+      "sha256": "39cb50f0615db03a4d4afde595f9cadd77a31411b80d00dc41f1de42c3aa8927"
+    },
+    {
+      "path": "SDD/specs/006-private-files-branding/verification.md",
+      "sha256": "fa8d2b6665bbf3dc72f13c8c93b5899605f71af19d86171a1a63955c3aa48e49"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/checklists/requirements.md",
+      "sha256": "b167178eacd1b6cabadcfe67ba2aee9a97a6553de040020aa744a60d1950b8d5"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/contracts/core.md",
+      "sha256": "ea1a8f593ced9a5ad216a752d1d5ec68a4f33541b5ab684e93d291f9194b8188"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/contracts/media.md",
+      "sha256": "6f5e07d558d287380ccdd03186bebbbed534818844a4efae443050415eb08590"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/contracts/pricing.md",
+      "sha256": "36f0fc1c58bd4ebdbda89ca7e3029270449e6518b919cdadaca2475fded08e13"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/contracts/profiles.md",
+      "sha256": "a0d05fdd004ad952132d07a06f2586d5b2920c001cfef145ba603088b78b34a0"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/data-model.md",
+      "sha256": "a3b7b283d5ef7feec14a0a9bda1435d6f31e4a11e79a56f682033040312f8d85"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/plan.md",
+      "sha256": "8a832ff66730593ed98c1415483574b2a4395482b866024b3396c46020e22d0d"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/quickstart.md",
+      "sha256": "5c75c16d783b41ea6dda2951a2511d54ebe32dbc867ff0e2424b6301a42135c8"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/research.md",
+      "sha256": "33375dca9522593441133ba6df444239c9ef7369a4189ce3884eb766d7155425"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/spec.md",
+      "sha256": "36bd7994fe275ce5e3f82429313b33bf44d36b94d1d6576d4e70ea3361cf6978"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/tasks.md",
+      "sha256": "dbd303dc8b489016269cc3054ded14ca34a11578724909b24b3d52a5187f5d1a"
+    },
+    {
+      "path": "SDD/specs/007-operational-catalog/verification.md",
+      "sha256": "145fed5ae8ef9122dcbd4fc271c1cc812933bbc92c705593225573c1f09a18b2"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/checklists/requirements.md",
+      "sha256": "11024b65776809fb270902c05e324c81a21f9b1eaa660747e9947ff26b5c0cbd"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/contracts/channels.md",
+      "sha256": "1beb066e5ec6d0c27086dd1f237753d74dc6920c85c47ace710c35801c7af47c"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/data-model.md",
+      "sha256": "83ab987124fb8ca2d33b516024c59a757501595a91aec21a672cf8709186b42b"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/plan.md",
+      "sha256": "a13c8becc339efbece048777bdc5069208f394b42140b521594e5ee2d23879fa"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/quickstart.md",
+      "sha256": "1013f4206d87386c54d357262b38f4dccb84ddd0e134f87395a41722a87c985f"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/research.md",
+      "sha256": "f529c22215d9af62a65fc6271bdf3a4c1abf5036e964ae1fdec15ff14263b3ab"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/spec.md",
+      "sha256": "5e90a6c5e4a119c93f351420e2171f4968be8fc1e2bd8a4f249814c3feca77bf"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/tasks.md",
+      "sha256": "e01a42ca1b1d19eb178822f55e14d48059d9dc2740d1c0c6f9f1a6f86a8b0fe8"
+    },
+    {
+      "path": "SDD/specs/008-twilio-whatsapp/verification.md",
+      "sha256": "0ac234120d203304c00061bda6d8f0d09073f9cecf164c1a638db146773e4f7d"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/checklists/requirements.md",
+      "sha256": "65875b2848995c3670a57772c75cbf572a654f1afd7dfafc08ab3d52cce1df83"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/contracts/conversations.md",
+      "sha256": "5eda0fde84339ddf7f204b5f5d27d8c50734642301640f8d65612d4e9892d3b5"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/data-model.md",
+      "sha256": "27bc9f83d32281e31cd643442c739c93f63635d16fbdb6712feb78742ef13286"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/plan.md",
+      "sha256": "677c0950c4e0f26c3f3825f60b3772f313b2df2e537aff7635ac54c02e211850"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/quickstart.md",
+      "sha256": "84e4edc4c5d29639164b9912c0177d2ba7a00f0b7e2f8f46a71744c2882896b2"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/research.md",
+      "sha256": "9e9ca5ab0a53ddfc0ec991d1a6403066565b66e04fd80c1ebf02ac2bfedbe7e9"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/spec.md",
+      "sha256": "d46cdd79de9d9a99bc322cf97b33834423d16b1457be3d0d2d0831140fdc0af3"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/tasks.md",
+      "sha256": "24833a33e1efd001968d8aff093d349b832d4c0601a9964dc5d52aa4532b18e1"
+    },
+    {
+      "path": "SDD/specs/009-conversation-control/verification.md",
+      "sha256": "b419d8f3ad304b486d19754d361493cac486ceccd0af2872b77b75006de5e916"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/checklists/requirements.md",
+      "sha256": "8b9a6775d7e9f2a304f8e2d4b0828fd1cf64c6515e9850b06f9045ca41b89cbe"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/contracts/lifecycle.md",
+      "sha256": "52a8d0de36e22f5933ec53a44316d8606fb0d445cc577976bc98d7bc4034eea9"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/data-model.md",
+      "sha256": "653f33303a4411c63e0b6af8ad99a4026a77d85083a96da479a1b6287eacd0be"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/plan.md",
+      "sha256": "112155f03d42ea74714df44e81913302408728f8b3622b78e26b0e29500ea7dc"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/quickstart.md",
+      "sha256": "74a2e7cac112796efbc057903821328a9be21265c8611187eb7533ec37515dd8"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/research.md",
+      "sha256": "2da4d0adfea74902d61512b6948b5ca2cb30bb714c8c1810adee830572b7f333"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/spec.md",
+      "sha256": "6dcc924e01e2aac47577b54fceeb63e98772b0bd6084833ffe9c53027568dda9"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/tasks.md",
+      "sha256": "a20ef18bfd81268602483507de97388c3fc900cddba4d59bf35edf8b919af85c"
+    },
+    {
+      "path": "SDD/specs/010-domain-lifecycle/verification.md",
+      "sha256": "4d6b2c749eff69b2fca691671e118c73d4c51d79cf2090316370338b46f7328b"
+    },
+    {
+      "path": "SDD/specs/010-message-media/checklists/requirements.md",
+      "sha256": "033bf938773ea342e6830f4edfe887852e48e19855838afe85640946d6958d8c"
+    },
+    {
+      "path": "SDD/specs/010-message-media/contracts/media.md",
+      "sha256": "07afae7e27891f06e16f4839006a5e81f07e0a95321919260965d25e139a491c"
+    },
+    {
+      "path": "SDD/specs/010-message-media/data-model.md",
+      "sha256": "7ce63a624e5428ab0c4d2d3372405f8ac6d63707821288352da4da65afecf696"
+    },
+    {
+      "path": "SDD/specs/010-message-media/plan.md",
+      "sha256": "644237e51431167f6c4a4e85021b4082b24454379620692e7c646080f80f96fc"
+    },
+    {
+      "path": "SDD/specs/010-message-media/quickstart.md",
+      "sha256": "768c1cd6c53e2fb0fd501955551ab301eb7621f0bbfb7bee6e1a50b3f82a6702"
+    },
+    {
+      "path": "SDD/specs/010-message-media/research.md",
+      "sha256": "d9f7e001e376576f44414f5df30f686151f83633255a71410ad1ecdcf3748679"
+    },
+    {
+      "path": "SDD/specs/010-message-media/spec.md",
+      "sha256": "2d78981b6a31beaaa4fb1548df92c0f2ce3a26f48cf328aef9502a39e40baad5"
+    },
+    {
+      "path": "SDD/specs/010-message-media/tasks.md",
+      "sha256": "fd389546a2e754a1479c7e6a2eee7e5ab4a709319b9f2b54fe3395d5fddcda30"
+    },
+    {
+      "path": "SDD/specs/010-message-media/verification.md",
+      "sha256": "8555a6e5c9407519b990d945ed232b7615933e81407e752c705b42dc5fc9bce3"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/checklists/requirements.md",
+      "sha256": "7cbb0081d2c7a84435ca5288e275aa232d4772fb3f5f23698a8888a487d4db0b"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/contracts/dispatch.md",
+      "sha256": "25722f1cd857cfd4f6a57b956490651821078021f13bf74ccd47279f64340ed7"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/data-model.md",
+      "sha256": "2a676343e589c5c980640db5ab61be1e47ca8a5da11cc52f95136ce1880bf027"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/plan.md",
+      "sha256": "5a3c45bfbfd24ba7e03ecb323498900fff92061a5b14558aed68be5c329fef5c"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/quickstart.md",
+      "sha256": "09f76321d0ff1c790c5b29fbe445ed9e9b8f253bf4f4f94f0626bf9972396730"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/research.md",
+      "sha256": "956a2728ea4401dd70da1c8423cb724701c0cfab0c1ad9b21cf5e2c9502e2892"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/spec.md",
+      "sha256": "a7b7c77d89b6dae6884cf0a70457bc82ba5639c29bf51eb84c9ff3af3d092313"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/tasks.md",
+      "sha256": "d687341c42db65dd74bbd76fc2329c3636b1b67095e567d652055a1f9ef45612"
+    },
+    {
+      "path": "SDD/specs/010-safe-message-dispatch/verification.md",
+      "sha256": "c5ded229e0e437b436361d35aaae6bc9d2b9ab59a77ba0633320d4d3dbd6115a"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/checklists/requirements.md",
+      "sha256": "ed92b9af39a33fbb5dbb513599fa443a3a017c385b9a3052710110fa1cb34ec5"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/contracts/documents.md",
+      "sha256": "c014b756309aef3dc6311a804aebe5d3b6a5f0d7b2de470da59fc5c3b9d62c02"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/contracts/domain-api.md",
+      "sha256": "b4830250e0e8361ce4e2f0e2ef7289b60678e236fde3ebe4b64770d2fd82dc07"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/contracts/processing.md",
+      "sha256": "116bd44a2bf7e3b91f9c61b6656cd467c1a1aeee4d8bbec4d5201f3a8dc442ed"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/contracts/vector-index.md",
+      "sha256": "29d5faa0bd81656cd7d26bc9f0652305e14546f9d6f2a651223c78fb2cd9cea8"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/data-model.md",
+      "sha256": "383a2ebb1f0eb4625dc68c14e1d9e51394312747a29faded0e7cfcaff71ea849"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/plan.md",
+      "sha256": "8b50b1dbe668a55f6b4d845291b38b8dd18f3d1249555967c4a9c6a2a737a1ee"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/quickstart.md",
+      "sha256": "a8575a92f1f78da2cdbf912b6a06c5f08fdc36df9f0fc9b97dbccb6e324d5599"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/research.md",
+      "sha256": "24fb896804753788ce3b23297010f14caa8e19c8d978e64288531fdf5799a369"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/spec.md",
+      "sha256": "48c65d9b02c958f8a64586fcd20950a6bd6d65ed6d2ee8c20513b5edb8316c3b"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/tasks.md",
+      "sha256": "e0993d2b931c7f5d27305778335caca8fa837267f858dda1281844ee6db96e64"
+    },
+    {
+      "path": "SDD/specs/011-document-ingestion/verification.md",
+      "sha256": "cf634ffbf77865cdcf60839b1b5f0b37fd2dbf3d90fddbf867dfaff44c96da1a"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/checklists/requirements.md",
+      "sha256": "3e853abc1d2e184eaa1124137d57d573c72f663f4ef9cdb291cea0f95c82b18c"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/contracts/http.md",
+      "sha256": "edea626c13eafd1e455b9037fc87e5e395b2c4507e6972f80786508e4ea5a9e1"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/contracts/publication.md",
+      "sha256": "57aff6cd8df3bb78a09df9b1974ddc2020ee9d45cf77c255a834f26bb14965f1"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/contracts/search.md",
+      "sha256": "f3f71015af7958d4434889d35c00ea597c5c387d07d2c6c8f8ac92935cce68d5"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/data-model.md",
+      "sha256": "567d273024d4d44109906c40eef236da70056f2e06e32efcd9830f4839297f41"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/plan.md",
+      "sha256": "99c12e1d7ecaf9fb0636e889e4f337e25175b3611414f53e59082960646ba1b6"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/quickstart.md",
+      "sha256": "252c65ec848dea8b5a0a717539c70f46cc1f34789bae910faeb7c1c2d9af537a"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/research.md",
+      "sha256": "3bd2cb21fe6605a2b1587fdd850d7e8d342bda478122578aa8aa6ab6840fd633"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/spec.md",
+      "sha256": "4e75decd6c0fd50b4931cc9f1ac1d570e77d12774be187d2c4b60d283cd8bff3"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/tasks.md",
+      "sha256": "de3994745e373ea611484120f18e615796ec9fcc0c1247ddbeca33e83c915149"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-publication/verification.md",
+      "sha256": "14235d6da90836ba58b8769f1fe0f13c8958cef9235e3b55bd2d0b360df65d37"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/checklists/requirements.md",
+      "sha256": "efbbcf6dcb53ab2c047c858625d859abd760ec12e48072ed184cc11bbeed5e94"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/contracts/http.md",
+      "sha256": "4edc56c15dc5b3a66404537bbf9285fd4b2e184e97c06f5cfe4747c344fd0f4d"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/contracts/index-cleanup.md",
+      "sha256": "03c12776d2f43a94af0c5a3ba63a2d2ebc2ffbb7736738c84fd482763fde82c1"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/contracts/reindex.md",
+      "sha256": "d6ec46234bd062c5ed9882cd76152ac01970e5cb1f4dbf3b3dd8fbae5aeb1d9b"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/data-model.md",
+      "sha256": "c7c9b79b0a1e33864936748e93f8d319361a427aa68d70dad731c7c08b4502a6"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/plan.md",
+      "sha256": "c8bb49e8de65667b945f3273649c3b1815446dd9313511627b29b1dda763d1d8"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/quickstart.md",
+      "sha256": "63356508598e9e7c3fbed8b89eb7572fa6c44c25df4ec97547aab957d95ad538"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/research.md",
+      "sha256": "7be8a662315d593887cefba97cfb27393661458287a04aee0b467ea772298db7"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/spec.md",
+      "sha256": "de28d07fc093756d368d791acabbf5b04c5a86158e405917268976b9a3811f54"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/tasks.md",
+      "sha256": "6902291da6527a4a87ca2ef418a115a11a717acd3cf2a93ceb12becf5fcdec6e"
+    },
+    {
+      "path": "SDD/specs/012-knowledge-reindex/verification.md",
+      "sha256": "b5c9fab3d4bbead495a82ff45bdbdb76065a93b09c927a0a46bc18bfa1fb7c39"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/checklists/requirements.md",
+      "sha256": "e7c489fcbbbe66fe48b712f64ff096860839252722776dbc53a6bc69109d5485"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/contracts/domain.md",
+      "sha256": "5d7a07ab995f1874c7e7b947fb1d0f86f0f576fba3942e947ce8217e690ed701"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/contracts/http.md",
+      "sha256": "088b9da435366e0faf90b1ef551c70cc169da89d5e2f042d2e07b908fd03fffe"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/data-model.md",
+      "sha256": "457f3aa9bd63310a8a77e04e90b1c32c87d188d975d932213e32fd457513ed29"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/plan.md",
+      "sha256": "b19abad34e566c416c969cd883161bbd5d3d54a5469c7329e8abe3b42b1bcfe5"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/quickstart.md",
+      "sha256": "fb0cee77338faa0939f061b3131ff8f9939c708167aa96924c69d5d4db529920"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/research.md",
+      "sha256": "80f196af13b92167a274a82c9d72ed45865276190b270f606b1bd816a9afcf34"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/spec.md",
+      "sha256": "ca5232d55cacf1ef6c4ec158872e7dda2e85bcd867b28ad7b87741242ee67247"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/tasks.md",
+      "sha256": "52223d802a61cd95869c14b1fe05eec7755f9e3eb165713bd2868b9db5340be6"
+    },
+    {
+      "path": "SDD/specs/013-inventory-agenda/verification.md",
+      "sha256": "287952662d4067b1fbb77e474cb81664ae6756675409bc35cf2f4ea9d4273786"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/checklists/requirements.md",
+      "sha256": "f756e870add01472b8d6633a3f28af1015d10dc1f858ac35ab14f4d358b93c37"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/contracts/communication.md",
+      "sha256": "17064a3ceec7c39df77671839b3f34a97c8d7f450e10991e26891ff0ed2c9c1f"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/contracts/domain.md",
+      "sha256": "de83e7f494f12b723b322973bbd9fe6aa4ef7d32547fe4ad06abfe7513b38fee"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/contracts/http.md",
+      "sha256": "5bce43c5cbb1fd8cdddc66ee40b1711aa7355f5cb7d75cb1cba7cde0bb0ec99d"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/contracts/pricing.md",
+      "sha256": "0ddaf4140614760b85d1991a56d0e94067f37200692c58cbf4b2225b9e807078"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/data-model.md",
+      "sha256": "854a0900e3d503251f6fda683d4e8be1f7d6a1817d90be29c540556082725061"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/plan.md",
+      "sha256": "b471f39c08716ffc5e7d74df3da8f52223640619d3d18ca3d6e4c0343ee491cd"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/quickstart.md",
+      "sha256": "c889fbe5425904ccf53a7a7c170ff763fefc9311d66f495d46fcf6a73b94e01b"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/research.md",
+      "sha256": "1325f7128905bcc599c37843a6e1aed5c0c15ee525c77837de733e72dde96649"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/spec.md",
+      "sha256": "4bf5605fb0c12767a3df14dfa19ae04929bb98fa8496243be57e29f4e2ecab02"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/tasks.md",
+      "sha256": "31234a54f821163c22219b735eaf8b961a5cc7e755473bea29a1144cf6ce7fdc"
+    },
+    {
+      "path": "SDD/specs/014-manual-reservations/verification.md",
+      "sha256": "abdb5ea4d3fd9c447974651b4c0724eae262c8d16468b3cf3e1915ab0b753979"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/checklists/requirements.md",
+      "sha256": "162ade409b524b5c50c778b95723565ba102638b9f76b0039668b6bd96c91096"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/contracts/http.md",
+      "sha256": "ab650f3f210ab9c2fd7d38032a70a3be0c64830ead0ee9e12d4bb89d328be8f5"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/contracts/runtime.md",
+      "sha256": "912450418996e6a1be02a2c6177f14bada4f922039627ab6f5fe3231717083da"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/data-model.md",
+      "sha256": "7003824d3f988dbd3262e2073f498b51eb2ba0cf047b4e3e5a7121e4c0f539b2"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/plan.md",
+      "sha256": "79e645f97f219169afc0a2f917a5cd158091bcb936e31f0b039527506a12e190"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/quickstart.md",
+      "sha256": "f8899b5fe61d2855fb374b31ddd565eb595ac36f26b018b507854b8995754be1"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/research.md",
+      "sha256": "c37094d3215c548128ee11ca60f37a8463b19c29683ce326cc9e6941d6f9cef7"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/spec.md",
+      "sha256": "be35307b8bd9800bc88e12092b3389b438219ee39ecdf32f5de66e1f73e633dc"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/tasks.md",
+      "sha256": "dc826d30d4278baa38fd7231f02960267a113de9ff5192fd88fa0d7296e4b468"
+    },
+    {
+      "path": "SDD/specs/015-agent-simulation/verification.md",
+      "sha256": "832a39b0fbddffac0b8e7cd5504e841c769f7b463b007eb6a210ce585054daa8"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/checklists/requirements.md",
+      "sha256": "b8f00ee7724ae0abbd8991bc60c9a8b24fc018f711d5f874c96d092b9bd9d648"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/contracts/http.md",
+      "sha256": "707916aa63937c098bb30439107cb2cafe2fec4e591dc30ce81d747beedd2454"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/contracts/integration.md",
+      "sha256": "afd83ab2aafc24724a683a4d93fd6721fe400213c7b3fd34f62bee87d0ba5463"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/contracts/runtime.md",
+      "sha256": "c80d6311b17dd67034d97a12ffa095bd5c67ffe38eaa38d08c2209e33f93d397"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/data-model.md",
+      "sha256": "cb5881d7e2f709e6039693bd424ef954639cbf23ec3c1ddc63915770e63db951"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/plan.md",
+      "sha256": "5c700e49585a4489a16afb6565ca8c350144055287bf60ea4e86760d8909556d"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/quickstart.md",
+      "sha256": "d41fc0ee2777e5ef066cd3678553fb24cd1a7819b279c06423ae2dd01e322a40"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/research.md",
+      "sha256": "37da8b2b302aa759c21c6575cad5d8e742c1207c7bb92d7c3563bd39142911d0"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/spec.md",
+      "sha256": "9fb7ce5a611b2036c8aecbe3915c1c0ac8c6da4cfc39c7776b82c20b7099cb4a"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/tasks.md",
+      "sha256": "e1e9d065aa15a5e419c760626e8ebeb5b12309d75f3241054854af6726d06a89"
+    },
+    {
+      "path": "SDD/specs/016-pilot-automation/verification.md",
+      "sha256": "8a51fb4592d649febd4556e25358845b8abdf6e58b95c276d0190ada46c9bbb7"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/aceite-roadmap.md",
+      "sha256": "2f9872830bca01c5549668031fb988d5651d392fcad278fdddf4b11dad84d010"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/checklists/requirements.md",
+      "sha256": "3822061d200428f6c8bf2a1b5847859491458179411dd533ce36cfc5cee29ed4"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/agent-reply-conversation-content.md",
+      "sha256": "c0d2cd6afbd4f3102f5711dc5b5d547b47b7594e28687479cb06fa961cc77533"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/agent-reply-terminal-content.md",
+      "sha256": "b282fea562be94541f7c755dd7bce77a535d92683d243a549258ff65c6a7defe"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/ai-retention-readiness.md",
+      "sha256": "2bddaeaa4d8f7514556decc984511bf16c3c1dfdce5f3c94de487bb6d3958254"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/attachment-original-retention.md",
+      "sha256": "498db1b68f0acb83f6af82356e42f8ad08e933df4f73e21097a251f8dbbd08c7"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/cancelled-turn-contact-erasure.md",
+      "sha256": "fdf2479edcd2842407a33571ff24d55f0fa9aea1aaf9241df252c24d6e2da72a"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/cancelled-turn-conversation-content.md",
+      "sha256": "a26a6cbf1438e04723a0eca928161012517d9dcee8cb769a7e8a7847c97d1010"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/catalog-audit-retention.md",
+      "sha256": "ccad15a58b4ac9dcd480d8ff29ce4faca06700ec95b40baeec6d5b8deb02b006"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/channel-audit-retention.md",
+      "sha256": "7eabcd5bc91bdf6d71b12e73e5f0326a675e50e4fb0d0b48c49092a831689af9"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/closure-readiness.md",
+      "sha256": "dc782553959b7823078d4c51ab66841e667cdd3e4eb500b5549727f898cb85f5"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/closures.md",
+      "sha256": "2f544d61e3fbedadea0cd9ae1211e1470a8d1ecae4aa55b74e3e328e5ec04e43"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/contact-erasure.md",
+      "sha256": "c08a10031ffabbe4ecf78434cfb7713cd4d1bfb9aa8f46f88aa8528125dbddb0"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/conversation-audit-retention.md",
+      "sha256": "e8da69a3a6c4b2e8ad4168be6bdfe7764dc227dc091772d494a6a96d6e5bc024"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/conversation-content-retention.md",
+      "sha256": "4cd0ebbda55a94e9925d3203ca4cbb33329d400017e4572d1cb62ac4984c38cb"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/conversation-retention-readiness.md",
+      "sha256": "c0f563998d00354f4b0b684a5349dc3c852c9b67890f1897f577171c740b7a92"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/coordinated-data-retention.md",
+      "sha256": "a5842406167d30501ffdf9b6c31453f2cfed9971d67df627263c6c6b84574e64"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/coordinated-knowledge-retention.md",
+      "sha256": "f349a20d19f55f6ef4489cf3eaf1875f73b334f416383503a4848063924e8426"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/export-cleanup-audit-retention.md",
+      "sha256": "6c3867149eb8145b9bbfbbe952ed19a912bd1b309207154bcc7c6a9ee9ddee2c"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/export-data.md",
+      "sha256": "71303b960957f56f3a554088bf00c5b882725e321c34530f6b016d4c7703dfb5"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/export-original-fence.md",
+      "sha256": "cc9db3ce9b3bb0e7fa8323852ce1d26552296d0348ff484da2ea63e0fc564dee"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/export-original-uses.md",
+      "sha256": "d0fdb0ead120c88f552cfd6b4951b591adf58cf19731626ed395fead75a48cf9"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/export.md",
+      "sha256": "2cb627e94274ee9d95861d800047d2063c3c3d8e4092df309c0f1141da5b407e"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/file-access-fence.md",
+      "sha256": "4b94833189553ab5099932cc91c0b7dcf058be0c21f81676ec37b6f928a4d3ef"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/file-business-references.md",
+      "sha256": "aafe624cbd213cabbdb15eed428de2a98bcdc87d6051f73bd2f10626d08ef3b4"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/file-mutation-coordination.md",
+      "sha256": "48a911f49fd1bd7de6e68b0e0c8627cc3281c6e5ebf4ddd142a87d884f2c654d"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/file-read-completion.md",
+      "sha256": "65172485a5fb0623420067abbc2d44919046de715ea555cba6fe0ba62024c807"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/file-reference-admission.md",
+      "sha256": "3c36937b22ca6ca0395bafad2a30cc07c8687c18ba0ea0b375d6e1ce87546dbe"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/http.md",
+      "sha256": "97088c3ffdb03ffde3d8eac293e2d9d8bc1675c7a831826a9c44a30dc5a10ee8"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/human-dispatch-retention.md",
+      "sha256": "c465b38f5bc784bc20b75a70bd8f3e2826bea205802431584724b865db22febd"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/knowledge-metadata-original-retention.md",
+      "sha256": "7adab15e918b0fefdcd8edf4a308675ce415cc5eb19c851a67bdef17f75ac3b7"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/knowledge-multi-original-retention.md",
+      "sha256": "607673ec7b250d2134da0b6a913162703554f0ec1645d7845bb878edb746fb2a"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/knowledge-original-retention.md",
+      "sha256": "c0604b1e59ea590bf6a9bab1bee73e38a1eed150f6227436aee70dff9c6b1027"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/knowledge-retention-readiness.md",
+      "sha256": "ac680c5e91314223cd2419efc78cf5b1f5db13a87255019f32e8fcea4372d666"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/knowledge-retention.md",
+      "sha256": "c240153a640cece285fa0959642cea212c58d8e235a08c9b2c0e7de910b1054c"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-audit-retention.md",
+      "sha256": "5c248c5144ba56ba55cd9ab6f0e7585cad5f9d146eb8930688f41fe12fe139d6"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-broadcast-retention.md",
+      "sha256": "5a0dd9af7fcf1f46ba7bf9d7e0e6381ad0c36e1a6c0c6449498ba5df41eada85"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-contact-erasure.md",
+      "sha256": "36ea4e00435132cb8dccb9e50438a1afc1ff945e39e1172e878a71893783dd1b"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-content-retention.md",
+      "sha256": "7c118caa1c475577c5a9df28e028c7dc6c1dda2588b56a4bf57a7d4944f46e5b"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-history-cuts.md",
+      "sha256": "6e420633e2cf2953620f6b32ac9a7ad2c5853c564460cb8f724dc0aeaaf9f407"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-history-retention.md",
+      "sha256": "0807662854bb2e373974c2720f0fcbc0b544eda1d933a680d5c85a8a5b30ae4a"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-late-notification-sets.md",
+      "sha256": "cead362c9ac21ed80f9d5f8814a83113c388e2f9745d0908321cb9d02e453bfe"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-late-read-retention.md",
+      "sha256": "c488468aaad7ee1824a9499c7f24f9f95685ad36242193fe7627ab99f53f6bd2"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-notification-sets.md",
+      "sha256": "5969346f30a60a9a498761533fc8f05a0275752e59d6c49f4b7ce91ca5eb1d06"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-other-assumer-retention.md",
+      "sha256": "285fe1ca54fb24907c07038c5077a4e6a0895a048818507e236d07a2e6d73f90"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-release-retention.md",
+      "sha256": "4815ff68bafeb4fda53f09012b1163a570c66ac8f8203ea39e8cb8e83b1f68d1"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-unread-retention.md",
+      "sha256": "de4c5bfad5a97bc10632b6bc59e76c42b0615c84e4ccb79fdd14c597a15188f1"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/manual-handoff-zero-message-cuts.md",
+      "sha256": "e99025e481deec20e338434ab3432f3ab2b79cafe6f0ae055764e2344401b8fa"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/no-sid-reply-erasure.md",
+      "sha256": "52fd5c04efee9aa67f8ba9d2d286e7ba9a2f9796b345c3b7522c0cb7d925e67c"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/opaque-turn-audit-retention.md",
+      "sha256": "8b2191a5e91ae79cca7ecfd625cc2bb76444b25ced151265d7a501feddbeb3ca"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/original-purge-audit-retention.md",
+      "sha256": "0ef0254e96e41b7ddec130dcdae28e723e400eae672688ff90345ee599b81237"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/pricing-audit-retention.md",
+      "sha256": "94d1c869a861d6766205a98fd0b723dc456f570f4ff1665bac35fb5fddc9484d"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/private-file-revalidation.md",
+      "sha256": "4eb649e3264c8cb51e62437fc0fff4ccb5c8dddb3294aa7fede01ce0aa06ef56"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/purged-original-contact-erasure.md",
+      "sha256": "7e9627f2f776c03250e71518ab7650190df9b0eabe5e0ba47dbe40e3a239060c"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/simulation-retention.md",
+      "sha256": "6b14a678ba9ec76daf698a99917c8b2871ea6baf61d4668db203a0eb5ca0f33d"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-audit-retention.md",
+      "sha256": "33f0dc85c2b98ba22007d6643e73bb48d9adbb24ef2659b7293c973658f4d594"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-catalog.md",
+      "sha256": "68d136078cce0b6fd45eb6d36e33a52f8950bc88da23df1c6c0431fc7ba891cc"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-channels.md",
+      "sha256": "a91936750132a5de61a167170d74426b5bb4e9435f26d8d3e6067444e1f83017"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-conversations.md",
+      "sha256": "83b2a4a8fb14afb3ee23dd7dc90bf53f0d1f514f3ccfc2506159d0508202a74c"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-hold-audit-retention.md",
+      "sha256": "54f7b2f0718efea2831351bf760b2eb88aa66fbf12dc5f57d7ea43cf70359101"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-identity.md",
+      "sha256": "857580642c61450cdb28c97df686c8faf3b1edc7c7e37beaabb9f09ba09194d2"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-knowledge.md",
+      "sha256": "6421c2f3c08e7d7b868b3861ea8f3081d068bfecdc730ebe9177c63ce8dfde3b"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support-reservations.md",
+      "sha256": "9fac6a3f5d09ab94dcc6bd0b2c8611103a2be9e01ea8f9417850b763e3974e99"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/support.md",
+      "sha256": "20b1035762ff76049d989b8bbf15324fc8cfb1051c36dd773293b50be2b58042"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/contracts/turn-retention.md",
+      "sha256": "c1a30ea46b8273f31a78bc1acdcab68dcbcd0440e6fb77ade11ebd1246a13a2b"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/data-inventory.md",
+      "sha256": "c5d5b02c5acb310f461d2ab0c45786570caf4acc3bafd099dc3d1630c072c1a0"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/data-model.md",
+      "sha256": "ddbeac3d6e8f39e2b5a2ec0993f00110a445e6f4520089e2af7e2f954b997e12"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/faq-regras-da-casa-v1.txt",
+      "sha256": "6833599a440a23ae559a636735acb212f8e59f84c6f36ebafafbb703d98e3557"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/plan.md",
+      "sha256": "863398558d7ebfbd056bcb5da192b2030cf86e6949a9a3223da35c28aa93495e"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/quickstart.md",
+      "sha256": "e79944d279238cccf5d4a3ad0ffb033eeacbf4f726152f5a38b208a99b0baf6a"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/research.md",
+      "sha256": "f1c6af28752e80ce6e2dc82a1a4f928d41933a1f4c590019a8399168f8c6f0e3"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/spec.md",
+      "sha256": "efb19ed01ec89f43c7b46417c3adc72c522d8d6e4e1905d49b9d5f079c7b5a1c"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/tasks.md",
+      "sha256": "f0b171fc0768f06941430b9c7232f71b50096afc364259d400c00487280f5660"
+    },
+    {
+      "path": "SDD/specs/017-data-lifecycle/verification.md",
+      "sha256": "3eb3917d44f5ad3363bf4edc0908a0efcca54963890a5bc8da5bb2063aecfa9b"
+    },
+    {
+      "path": "assets/references/landscape-ui-reference.png",
+      "sha256": "f8564b8f78cb8ef87dd07f075685a4749633b894335889a47d3e780fb9763e79"
+    },
+    {
+      "path": "design-references/impeccable/SKILL.md",
+      "sha256": "58c0252bca04521de87007aeb495f7ec99dc4c7341bc890fe82b6d577573af91"
+    },
+    {
+      "path": "docs/DATA_POLICY.md",
+      "sha256": "c727deae5b9189eb2965b2f9e6d6478e621b3b9668fbd2c2e9eba7700bcec904"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "53e09b4125e6399ec8db8f45ab7ed4411835533bdb26a0a0428d68bfdaaceacb"
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "sha256": "2ccc288a1b7645898a07c1d1e3bf8b41ca8d704f42648f682f36f76452ab223c"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_LOOP.md",
+      "sha256": "c8e93f91f3fe4782b1e32075db85032cc2e37cde954851014e96aa233b499e6a"
+    },
+    {
+      "path": "docs/PRODUCT.md",
+      "sha256": "cb6e440fde3da75107a368c2fd510aa79c80f245ba70e3827a95876156fb180f"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "3ea7d3bab1aae4c1949d1c9cdd9b5861fed7e442176e15d40f42f1518e295718"
+    },
+    {
+      "path": "docs/REQUIREMENTS.md",
+      "sha256": "0bae81030a6bc7e7725c2bf514d14c1544094445978052c254eb357ace98e6e8"
+    },
+    {
+      "path": "docs/SDD.md",
+      "sha256": "b4ac23e4a3fddddb7022a5905857c65470971fb89171ded8526056752e71cd84"
+    },
+    {
+      "path": "docs/examples/pilot.json",
+      "sha256": "b3066d3ff6ca4e375dbd6e70b65c31cef05397073eaacc258dde56e8d921741e"
+    },
+    {
+      "path": "docs/ops/nginx-media-logging.conf",
+      "sha256": "4160d02e99723c76edf352c1bdfa435c912895fc957787a25e67a10cc6c23e5e"
+    },
+    {
+      "path": "docs/postman/README.md",
+      "sha256": "02dc671040067431a0ec4dd9e8257d0b77687e5dfb18fac77d519cb269182c15"
+    },
+    {
+      "path": "docs/postman/backend.openapi.json",
+      "sha256": "5bfb0639800596d21f3a21dddf62a7fbc6bcc8ad6609cc7305e5329c483fc102"
+    },
+    {
+      "path": "docs/postman/piloto-local.postman_environment.json",
+      "sha256": "13b0baf6f5cf796515634113caba3f2f1b355b882d97cc4a260cae294d8e1045"
+    },
+    {
+      "path": "docs/postman/piloto.postman_collection.json",
+      "sha256": "6f3f88d783baa9286384bca9acca49347bf7fe42c120d62591fb4aad8ccfad24"
+    },
+    {
+      "path": "docs/prototype/OPEN_DESIGN_PROMPT.md",
+      "sha256": "d94cdcba0e23c0579c5f1f7a6ca424679d39671196488342abf10362f10461af"
+    },
+    {
+      "path": "docs/prototype/PROTOTYPE_BRIEF.md",
+      "sha256": "0be0e93842d10b35f3da725d5de6425fd5554b34a6a7188eee587648f9d24450"
+    },
+    {
+      "path": "docs/prototype/TODO.md",
+      "sha256": "8f8b030b4f82b31e39fa5a60c83a7dcdde8fbf236868bd60dc663ccc937f7575"
+    },
+    {
+      "path": "docs/recepcao.html",
+      "sha256": "9718cacfaa8a24076c1e86cae47a87ba9c4343a514c6ec2ca828cf5d6a199d02"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "5b149389c213d1825acedd7491eb99fb50dbf375065b00dbec410894de0a551f"
+    },
+    {
+      "path": "docs/schemas.md",
+      "sha256": "5d153199c5c729ac7a2972cf771ba13b0d05e3d2e5dff962c8b45d31145f9b83"
+    },
+    {
+      "path": "first.html",
+      "sha256": "df919eefede7193cbe9b529d3f19f06751a8da5d2ba8849880a72f4f460d16f9"
+    }
+  ]
+}

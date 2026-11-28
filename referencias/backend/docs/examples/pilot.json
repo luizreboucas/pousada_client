@@ -1,0 +1,10 @@
+{
+  "tenant_name": "Pousada Exemplo",
+  "tenant_slug": "pousada-exemplo",
+  "owner_name": "Responsável Exemplo",
+  "owner_email": "responsavel@example.com",
+  "properties": [
+    {"name": "Unidade Praia", "slug": "praia", "timezone": "America/Fortaleza"},
+    {"name": "Unidade Serra", "slug": "serra", "timezone": "America/Fortaleza"}
+  ]
+}

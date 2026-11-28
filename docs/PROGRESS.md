@@ -1,0 +1,36 @@
+# Continuidade do frontend
+
+## Objetivo autorizado
+
+Construir o frontend React/Vite/TypeScript do piloto com UI fiel a `recepcao.html`,
+TanStack nos hooks `.model`, API real e commits locais por etapa na branch `main`.
+O remoto será informado pelo responsável posteriormente.
+
+## Etapas
+
+| Etapa | Situação | Evidência |
+| --- | --- | --- |
+| 0. Preservar contexto, protótipo e convenções | Concluída | Protótipo copiado sem alterações; OpenAPI conferido com o código atual da API. |
+| 1. Fundação Vite, contratos tipados e cliente HTTP | Próxima | Sem aplicação ou dependências instaladas ainda. |
+| 2. FE-001: sessão, acesso, contexto e layout | Pendente | Login e seleção de empresa/pousada com API real. |
+| 3. FE-002: caixa de entrada e atendimento | Pendente | Histórico, controle, envio e notas. |
+| 4. FE-003: documentos e assistente | Pendente | Conforme roadmap e contratos. |
+| 5. FE-004: catálogo, agenda e reservas | Pendente | Conforme roadmap e contratos. |
+| 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
+
+## Verificado
+
+- O OpenAPI exportado é idêntico ao gerado de `create_app(Settings(_env_file=None))`
+  no backend: 150 caminhos, 185 operações e 289 schemas.
+- As respostas reais de erro usam `code`, `message` e `request_id`; o OpenAPI não
+  descreve adequadamente esses erros, inclusive o `422` customizado.
+- Os padrões do backend permitem `http://localhost:3000`; usar essa origem no Vite.
+- O protótipo usa dados simulados. Não portar esses dados para a aplicação real.
+- O HTML original está preservado em `recepcao.html` e em `referencias/backend/docs/recepcao.html`.
+- Não há remoto configurado. Não foi executado teste de ponta a ponta com provedores reais.
+
+## Como retomar
+
+1. Ler `AGENTS.md` e `README.md`.
+2. Conferir `git status --short --branch` e `git log -5 --oneline`.
+3. Seguir a primeira etapa não concluída acima e atualizar este documento no mesmo commit.
