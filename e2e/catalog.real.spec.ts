@@ -35,4 +35,13 @@ test('entra com a API real e consulta o catálogo da pousada selecionada', async
     expect(section === 'media' ? Array.isArray(payload.items) : Array.isArray(payload)).toBeTruthy();
     await expect(page.getByRole('region', { name })).toBeVisible();
   }
+  const bookingsPath = `/api/v1/tenants/${tenant}/properties/${property}/bookings`;
+  const agenda = page.waitForResponse((response) => new URL(response.url()).pathname === `${bookingsPath}/agenda`);
+  if (isMobile) await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  await page.getByRole('link', { name: 'Agenda', exact: true }).click();
+  expect((await agenda).ok()).toBeTruthy();
+  await expect(page.getByRole('region', { name: 'Agenda semanal' })).toBeVisible();
+  const bookingList = page.waitForResponse((response) => new URL(response.url()).pathname === bookingsPath);
+  await page.getByRole('link', { name: 'Reservas e solicitações' }).click();
+  expect((await bookingList).ok()).toBeTruthy();
 });

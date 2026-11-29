@@ -16,7 +16,7 @@ O responsável autorizou push de cada etapa para
 | 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
 | 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
 | 4. FE-003: documentos e assistente | Implementação principal verificada; aceite real pendente | `npm run check`: 20 testes, tipagem, lint e build. Cadastro, processamento/publicação e configuração/simulação/ativação verificados em navegador com API sintética. |
-| 5. FE-004: catálogo, agenda e reservas | Em andamento | Categorias, recursos, serviços, fotos, tarifas e políticas disponíveis em `/catalogo`. Agenda e reservas pendentes. |
+| 5. FE-004: catálogo, agenda e reservas | Implementada; aceite real pendente | Catálogo, agenda, bloqueios, solicitações e reservas manuais. Prova crítica em desktop e celular com API simulada. |
 | 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
 
 ## Verificado
@@ -162,19 +162,34 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
   associação sem novo upload e prévia privada da foto. Os dois casos de leitura
   contra a API real aguardam ambiente e conta de teste.
 
-## Próxima retomada: FE-004
+## Checkpoint FE-004 — agenda e operações de reserva
 
-1. Validar o catálogo contra a API real com conta e pousada de teste.
-2. Implementar a camada `api/reservations/` usando o OpenAPI existente.
-3. Implementar agenda e disponibilidade com `tenant_id` e `property_id` explícitos,
-   respeitando datas de estadia e instantes com fuso para horários.
-4. Implementar bloqueios, solicitações, prévia e criar/confirmar/alterar/cancelar reserva.
-   Respostas `202` exigem consultar a operação, mantendo a mesma chave em nova tentativa.
-5. Conferir conflito/capacidade, preservação de reserva se comunicação falhar, desktop/celular
-   e permissões antes de commit e push na `main`.
-6. Seguir com FE-005: perfil, equipe/convites, marca, suporte e fluxos próprios de
-   exportação/encerramento. `/reservas` e `/configuracoes` ainda exibem indisponibilidade.
+- Agenda semanal por pousada com paginação, disponibilidade e manutenção de
+  bloqueios. Conflito atualiza a agenda e mantém a orientação e o rascunho.
+- Solicitações abertas/encerradas e criação de reserva a partir de solicitação.
+  Reserva manual tem prévia, criação, confirmação, alteração e cancelamento.
+  Acompanhamento de HTTP 202 usa consulta por operação, chave da intenção e
+  recuperação técnica quando o servidor a permite.
+- Comunicação tem estado separado. A prova em navegador confirma que falha de
+  envio mantém a reserva confirmada. As provas de agenda e reserva passaram em
+  desktop e celular com respostas simuladas.
+- `npm run check`: tipagem, lint, 34 testes unitários e build aprovados.
+- Aceite com API e worker reais permanece pendente. Registro financeiro nesta
+  etapa se limita à exigência de pagamento retornada pelo contrato de reservas.
 
-Para executar: `npm ci` (se necessário), `npm run dev`, abrir `http://localhost:3000`.
-A API deve estar disponível na origem de `.env.example` e a conta deve estar ativada.
-Recarregar o navegador pede novo login porque o token é mantido somente em memória.
+### Mapa de aceite antes da implementação de agenda e reservas
+
+| Entrega | Aceite da FE-004 | Verificação planejada |
+| --- | --- | --- |
+| Agenda semanal, paginação, consulta de capacidade e bloqueios | Pousada e recurso coerentes. Conflito orienta e atualiza a agenda. | Conferir cursores, período e escopo no HTTP, atualização após conflito e leitura da semana em celular. |
+| Solicitações e formulários de reserva com prévia, revisão e aceite | Distinguir solicitação, bloqueio, confirmação e condição financeira. | Exercitar prévia, HTTP 202, estado consultado da operação e versão/hash esperados. |
+| Acompanhamento de reserva e comunicação | Reserva confirmada permanece visível quando a mensagem falha. | Simular resultado confirmado com falha de entrega em desktop e celular e preparar essa prova contra o backend e worker. |
+
+### Mapa de aceite antes da implementação da FE-005
+
+| Entrega | Aceite da FE-005 | Verificação planejada |
+| --- | --- | --- |
+| Convites, papéis e situação de vínculo | Revogação produz efeito na interface e no backend. | Conferir controles do proprietário, revalidação de contexto e respostas de recusa. |
+| Tema, logo, prévia e restauração | Marca segue o tenant. Validar contraste, formatos e teclado. | Prévia oficial com cores do servidor, leitura privada do logo, atualização do cabeçalho e foco nos controles. |
+| Exportação e encerramento | Usuário distingue encerramento de exclusão e vê estado confirmado. | Conferir nova autenticação, download privado, carência e consulta do recibo quando o contexto operacional fica indisponível. |
+| Concessão, listagem e revogação de suporte | Acesso depende de concessão explícita. | Verificar identidade do operador, pousada, escopo, prazo e estado retornado. |

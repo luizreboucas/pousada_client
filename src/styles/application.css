@@ -26,3 +26,15 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.reservation-week { min-width: 970px; width: 100%; }
+.reservation-week th, .reservation-week td { vertical-align: top; white-space: normal; }
+.reservation-week td { min-width: 110px; }
+.reservation-week tbody th { min-width: 148px; }
+
+.reservation-list { list-style: none; padding: 0 16px; }
+.reservation-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.reservation-fields { display: grid; gap: 12px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+.reservation-fields legend { font-weight: 600; padding: 0 5px; }
+.reservation-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }
+.reservation-field-grid p { grid-column: 1 / -1; }

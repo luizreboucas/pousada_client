@@ -1,40 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const tenant = { id: 'tenant-test', name: 'Empresa de teste' };
-const property = { id: 'property-test', name: 'Pousada de teste', tenant_id: tenant.id };
-const user = { id: 'user-test', name: 'Pessoa de Teste', email: 'teste@example.test' };
-const catalog = `/api/v1/tenants/${tenant.id}/properties/${property.id}/catalog`;
-
-async function mockCatalogAccess(page: Page) {
-  await page.route('**/api/v1/**', async (route) => {
-    const { pathname } = new URL(route.request().url());
-    if (pathname.endsWith('/auth/login')) return route.fulfill({ json: { user, expires_in: 3600, access_token: 'token-sintetico' } });
-    if (pathname.endsWith('/auth/me')) return route.fulfill({ json: user });
-    if (pathname.endsWith('/tenants')) return route.fulfill({ json: [tenant] });
-    if (pathname.endsWith('/properties')) return route.fulfill({ json: [property] });
-    if (pathname.endsWith('/context')) return route.fulfill({ json: {
-      tenant_id: tenant.id, property_id: property.id,
-      membership: { user_id: user.id, role: 'owner', status: 'active' },
-      permissions: { manage_catalog: true, manage_files: true, read_conversations: false },
-    } });
-    if (pathname.startsWith(catalog)) return route.fulfill({ json: [] });
-    return route.fulfill({ status: 403, json: { code: 'forbidden', message: 'Indisponível na fixture.' } });
-  });
-}
+import { catalog, mockSession, openMenu } from './mock-session';
 
 async function openCatalog(page: Page, isMobile: boolean) {
-  await page.goto('/entrar');
-  await page.getByLabel('E-mail').fill(user.email);
-  await page.getByLabel('Senha', { exact: true }).fill('senha-sintetica');
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await page.getByRole('button', { name: 'Abrir pousada' }).click();
-  if (isMobile) await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  await openMenu(page, isMobile);
   await page.getByRole('link', { name: 'Catálogo', exact: true }).click();
 }
 
 test('cria e arquiva categoria, preservando o rascunho em conflito com a API simulada', async ({ page, isMobile }) => {
   let category: { id: string; name: string; kind: string; pricing_mode: string; status: string; version: number; description: string } | undefined;
-  await mockCatalogAccess(page);
+  await mockSession(page);
   await page.route(/\/catalog\/resource-types(?:[/?]|$)/, async (route) => {
     const { pathname } = new URL(route.request().url());
     const method = route.request().method();
@@ -83,7 +58,7 @@ test('cria e arquiva categoria, preservando o rascunho em conflito com a API sim
 
 
 test('cadastra tarifa, política e foto usando os contratos comerciais', async ({ page, isMobile }) => {
-  await mockCatalogAccess(page);
+  await mockSession(page);
   const category = { id: 'category-1', name: 'Chalés', status: 'available' };
   const stored: Record<string, unknown[]> = { rates: [], policies: [], media: [] };
   let uploads = 0;

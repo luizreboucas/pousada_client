@@ -7,6 +7,9 @@ import { ConversationsPage } from '../pages/conversations/ConversationsPage/Conv
 import { DocumentsPage } from '../pages/knowledge/DocumentsPage/DocumentsPage';
 import { AgentPage } from '../pages/agents/AgentPage/AgentPage';
 import { CatalogPage } from '../pages/catalog/CatalogPage/CatalogPage';
+import { AgendaPage } from '../pages/reservations/AgendaPage/AgendaPage';
+
+import { BookingsPage } from '../pages/reservations/BookingsPage/BookingsPage';
 
 export function AppRoutes() {
   return <Routes>
@@ -21,7 +24,8 @@ export function AppRoutes() {
     <Route element={<AppGate />}>
       <Route index element={<Navigate to="/conversas" replace />} />
       <Route path="/conversas" element={<ConversationsPage />} />
-      <Route path="/reservas" element={<UnavailablePage />} />
+      <Route path="/reservas" element={<AgendaPage />} />
+      <Route path="/reservas/operacoes" element={<BookingsPage />} />
       <Route path="/documentos" element={<DocumentsPage />} />
       <Route path="/assistente" element={<AgentPage />} />
       <Route path="/catalogo" element={<CatalogPage />} />
