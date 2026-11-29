@@ -5,7 +5,7 @@ import { useScope } from '../../../app/scope/scope';
 import { useServices } from '../../../app/services';
 import { useSession } from '../../../app/session/session.model';
 import { ApiError, errorMessage } from '../../../api/api-error';
-import { conversationKeys } from '../../../api/conversations/conversations.keys';
+import { conversationKeys } from '../../../hooks/conversations/conversations.keys';
 
 interface SendIntent {
   key: string;

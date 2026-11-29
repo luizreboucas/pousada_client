@@ -7,7 +7,7 @@ import { useScope } from '../../../app/scope/scope';
 import { useSession } from '../../../app/session/session.model';
 import { errorMessage, ApiError } from '../../../api/api-error';
 import type { ConversationAction } from '../../../api/conversations/conversations.api';
-import { conversationKeys } from '../../../api/conversations/conversations.keys';
+import { conversationKeys } from '../../../hooks/conversations/conversations.keys';
 import { formatDate, formatTime, initials, roleLabels } from '../../../utils/format';
 import { conversationState } from '../../../utils/conversations';
 import type { ComposerDraft } from '../../../components/conversations/Composer/Composer.model';

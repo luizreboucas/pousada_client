@@ -15,6 +15,16 @@ Use `npm run check` para tipagem, lint, testes e build. `npm run contracts:gener
 regenera os tipos a partir do OpenAPI copiado. `node scripts/sync-prototype.mjs` extrai
 os estilos e ícones originais de `recepcao.html` sem alterá-lo.
 
+Para testes de navegador, instale o Chromium com `npx playwright install --no-shell chromium`
+e execute `npm run test:e2e`. O cenário simulado roda em desktop e celular com
+respostas HTTP controladas pelo teste e um Vite exclusivo em `localhost:4317`.
+Para executar também o cenário integrado com o Vite em `localhost:3000`,
+inicie a API de desenvolvimento, configure `VITE_API_BASE_URL` se necessário e defina
+`E2E_EMAIL`, `E2E_PASSWORD`, `E2E_TENANT_ID` e `E2E_PROPERTY_ID` no ambiente do
+processo. Use uma conta ativada e uma pousada de teste. O cenário integrado faz login
+e consulta o catálogo. As credenciais pertencem ao processo de teste e ficam fora
+das variáveis `VITE_*`.
+
 O andamento, as verificações e o próximo passo estão em [docs/PROGRESS.md](docs/PROGRESS.md).
 Cada etapa é registrada em commit na `main` e enviada ao remoto
 `https://github.com/luizreboucas/pousada_client.git`, conforme autorização do responsável.
@@ -107,9 +117,7 @@ src/
 │   ├── tenancy/
 │   │   └── tenancy.api.ts
 │   └── conversations/
-│       ├── conversations.api.ts   # Funções de endpoints
-│       ├── conversations.keys.ts  # Chaves de cache
-│       └── conversations.model.tsx # Hooks compartilhados de queries/mutations
+│       └── conversations.api.ts   # Funções de endpoints
 ├── pages/
 │   └── conversations/
 │       └── ConversationsPage/
@@ -141,14 +149,13 @@ em implementação, mantendo o par obrigatório de hook e UI. Outros contextos e
 
 ## 5. Responsabilidade de cada camada
 
-### `api/`: integração e estado remoto
+### `api/`: transporte HTTP
 
 - O cliente HTTP centraliza URL base, autenticação, headers, serialização, cancelamento
   com `AbortSignal`, leitura das respostas e normalização de falhas de rede/HTTP.
 - As funções `*.api.ts` conhecem métodos, rotas, parâmetros e DTOs. Recebem explicitamente
   o escopo necessário à operação; não acessam o tenant por uma variável global mutável.
-- `*.model.tsx` concentra os hooks compartilhados de TanStack Query que chamam essas
-  funções. `*.keys.ts` concentra as chaves de cache do contexto.
+- Os hooks compartilhados de TanStack Query e suas chaves de cache ficam em `hooks/`.
 - Essa camada não importa páginas ou componentes e não renderiza mensagens, navegação
   ou notificações de produto. O hook da tela decide como apresentar cada resultado.
 - Respeitar respostas reais, inclusive `204`, arquivos/binários e erros. Não impor um
@@ -249,7 +256,7 @@ a mesma fronteira, retornando dados, estados de exibição e ações como `onRet
 ### Fluxo de dependências
 
 ```text
-Evento na UI → ação exposta pelo próprio hook → query/mutation em api/
+Evento na UI → ação exposta pelo próprio hook → query/mutation no model
              → função de endpoint → cliente HTTP → backend
 Resposta → cache do TanStack Query → hook prepara o ViewModel → UI renderiza
 ```

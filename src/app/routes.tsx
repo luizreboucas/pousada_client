@@ -6,6 +6,7 @@ import { UnavailablePage } from '../pages/common/UnavailablePage/UnavailablePage
 import { ConversationsPage } from '../pages/conversations/ConversationsPage/ConversationsPage';
 import { DocumentsPage } from '../pages/knowledge/DocumentsPage/DocumentsPage';
 import { AgentPage } from '../pages/agents/AgentPage/AgentPage';
+import { CatalogPage } from '../pages/catalog/CatalogPage/CatalogPage';
 
 export function AppRoutes() {
   return <Routes>
@@ -23,6 +24,7 @@ export function AppRoutes() {
       <Route path="/reservas" element={<UnavailablePage />} />
       <Route path="/documentos" element={<DocumentsPage />} />
       <Route path="/assistente" element={<AgentPage />} />
+      <Route path="/catalogo" element={<CatalogPage />} />
       <Route path="/configuracoes" element={<UnavailablePage />} />
       <Route path="*" element={<UnavailablePage />} />
     </Route>

@@ -16,7 +16,7 @@ O responsável autorizou push de cada etapa para
 | 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
 | 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
 | 4. FE-003: documentos e assistente | Implementação principal verificada; aceite real pendente | `npm run check`: 20 testes, tipagem, lint e build. Cadastro, processamento/publicação e configuração/simulação/ativação verificados em navegador com API sintética. |
-| 5. FE-004: catálogo, agenda e reservas | Próxima | Implementar catálogo e tarifas antes de agenda e operações de reserva. |
+| 5. FE-004: catálogo, agenda e reservas | Em andamento | Cadastro de categorias, recursos e serviços disponível em `/catalogo`. |
 | 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
 
 ## Verificado
@@ -129,10 +129,26 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
 - Não foram chamados LLM, embeddings, Twilio nem serviços de e-mail reais. Upload,
   novas versões, falhas/retirada e permissões precisam do aceite integrado com o backend.
 
+## Checkpoint FE-004 — cadastros do catálogo
+
+- O menu Catálogo abre os cadastros de categorias, recursos e serviços da pousada
+  selecionada. Cada listagem tem paginação. Gestão usa `manage_catalog` e edição e
+  arquivamento enviam `expected_version`.
+- As consultas propagam cancelamento e usam chaves com sessão, empresa e pousada.
+  Em conflito, a lista é atualizada e o rascunho permanece aberto para revisão.
+- O contrato OpenAPI da cópia do frontend teve o mesmo SHA-256 do export do backend
+  local. Logout e chaves de conversas passaram para `src/hooks/`. O TanStack do
+  catálogo fica no model da página e o transporte fica em `src/api/catalog/`.
+- `npm run check` passou com tipagem, lint, 25 testes unitários e build.
+- `npm run test:e2e`: dois casos passaram com API simulada, em desktop e celular.
+  O cenário cobre cadastro, conflito com preservação do rascunho, atualização da
+  lista e arquivamento. Os dois casos contra a API real ficaram pendentes de API
+  local e conta de teste ativada, conforme o README.
+
 ## Próxima retomada: FE-004
 
-1. Implementar a camada `api/catalog/` e `api/reservations/` usando o OpenAPI existente.
-2. Começar por categorias, acomodações/recursos e serviços; depois fotos, tarifas e políticas.
+1. Completar o catálogo com fotos, tarifas e políticas e validar os cadastros com a API real.
+2. Implementar a camada `api/reservations/` usando o OpenAPI existente.
 3. Implementar agenda e disponibilidade com `tenant_id` e `property_id` explícitos,
    respeitando datas de estadia e instantes com fuso para horários.
 4. Implementar bloqueios, solicitações, prévia e criar/confirmar/alterar/cancelar reserva.

@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useServices } from '../../../app/services';
 import { useSession } from '../../../app/session/session.model';
 import { ApiError, errorMessage } from '../../../api/api-error';
-import { useLogout } from '../../../api/identity/identity.model';
+import { useLogout } from '../../../hooks/session/identity.model';
 
 export function useContextPage() {
   const { tenancy, session } = useServices();

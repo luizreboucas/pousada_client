@@ -4,6 +4,7 @@ import { createIdentityApi } from '../api/identity/identity.api';
 import { createTenancyApi } from '../api/tenancy/tenancy.api';
 import { createConversationsApi } from '../api/conversations/conversations.api';
 import { createKnowledgeApi } from '../api/knowledge/knowledge.api';
+import { createCatalogApi } from '../api/catalog/catalog.api';
 import { createAgentsApi } from '../api/agents/agents.api';
 import { config } from './config';
 import { createQueryClient } from './query-client';
@@ -13,7 +14,7 @@ export function createServices() {
   const queryClient = createQueryClient();
   const session = new SessionStore(queryClient);
   const http = createHttpClient({ baseUrl: config.apiBaseUrl, getAuth: session.getAuth, onUnauthorized: session.expire });
-  return { queryClient, session, http, identity: createIdentityApi(http), tenancy: createTenancyApi(http), conversations: createConversationsApi(http), knowledge: createKnowledgeApi(http), agents: createAgentsApi(http) };
+  return { queryClient, session, http, identity: createIdentityApi(http), tenancy: createTenancyApi(http), conversations: createConversationsApi(http), knowledge: createKnowledgeApi(http), agents: createAgentsApi(http), catalog: createCatalogApi(http) };
 }
 
 export type Services = ReturnType<typeof createServices>;

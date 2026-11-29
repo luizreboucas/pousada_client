@@ -4,12 +4,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useServices } from '../../../app/services';
 import { useScope } from '../../../app/scope/scope';
 import { useSession } from '../../../app/session/session.model';
-import { useLogout } from '../../../api/identity/identity.model';
+import { useLogout } from '../../../hooks/session/identity.model';
 import { initials, roleLabels } from '../../../utils/format';
 import { themeProperties } from '../../../utils/theme';
 
 const navigation = [
   { to: '/conversas', label: 'Conversas', icon: 'chat' as const, group: 'operation' },
+  { to: '/catalogo', label: 'Catálogo', icon: 'file' as const, group: 'operation' },
   { to: '/reservas', label: 'Agenda', icon: 'calendar' as const, group: 'operation' },
   { to: '/documentos', label: 'Documentos', icon: 'book' as const, group: 'knowledge' },
   { to: '/assistente', label: 'Assistente', icon: 'agent' as const, group: 'knowledge' },
