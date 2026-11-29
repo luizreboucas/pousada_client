@@ -1,3 +1,4 @@
+import { units } from '../../../utils/pricing';
 import type { components } from '../../../api/contracts/generated';
 
 type Schema = components['schemas'];
@@ -32,7 +33,6 @@ export type Field = {
 };
 
 const pricing: Field = { name: 'pricing_mode', label: 'Preço', choices: { quote: 'Sob consulta', fixed: 'Fixo' }, required: true };
-export const units = { night: 'Diária', hour: 'Hora', person: 'Pessoa', booking: 'Reserva' };
 const targetKeys = ['resource_type_id', 'resource_id', 'service_id'] as const;
 type Target = (typeof targetKeys)[number];
 
@@ -134,17 +134,6 @@ function commercialFields(kind: 'media' | 'rates' | 'policies', row: CatalogRow 
     { name: 'content', label: 'Texto da política', type: 'textarea', max: 20000, required: true },
   );
   return fields;
-}
-
-export function formatRate(amountMinor: number, currency: string) {
-  if (!Number.isSafeInteger(amountMinor)) return `${currency} · valor fora da precisão disponível`;
-  const formatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency });
-  const decimals = formatter.resolvedOptions().maximumFractionDigits ?? 0;
-  const divisor = 10n ** BigInt(decimals);
-  const minor = BigInt(amountMinor);
-  const fraction = String(minor % divisor).padStart(decimals, '0');
-  return formatter.formatToParts(minor / divisor)
-    .map((part) => part.type === 'fraction' ? fraction : part.value).join('');
 }
 
 function validity(value: string, previous: string | null, dateOnly: boolean) {

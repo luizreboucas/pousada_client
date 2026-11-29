@@ -1,3 +1,4 @@
+import { createSettingsApi } from '../api/settings/settings.api';
 import { createReservationsApi } from '../api/reservations/reservations.api';
 import { createContext, useContext } from 'react';
 import { createHttpClient } from '../api/http-client';
@@ -15,7 +16,7 @@ export function createServices() {
   const queryClient = createQueryClient();
   const session = new SessionStore(queryClient);
   const http = createHttpClient({ baseUrl: config.apiBaseUrl, getAuth: session.getAuth, onUnauthorized: session.expire });
-  return { queryClient, session, http, identity: createIdentityApi(http), tenancy: createTenancyApi(http), conversations: createConversationsApi(http), knowledge: createKnowledgeApi(http), agents: createAgentsApi(http), catalog: createCatalogApi(http), reservations: createReservationsApi(http) };
+  return { queryClient, session, http, identity: createIdentityApi(http), tenancy: createTenancyApi(http), conversations: createConversationsApi(http), knowledge: createKnowledgeApi(http), agents: createAgentsApi(http), catalog: createCatalogApi(http), reservations: createReservationsApi(http), settings: createSettingsApi(http) };
 }
 
 export type Services = ReturnType<typeof createServices>;

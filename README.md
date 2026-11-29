@@ -22,7 +22,9 @@ Para executar também o cenário integrado com o Vite em `localhost:3000`,
 inicie a API de desenvolvimento, configure `VITE_API_BASE_URL` se necessário e defina
 `E2E_EMAIL`, `E2E_PASSWORD`, `E2E_TENANT_ID` e `E2E_PROPERTY_ID` no ambiente do
 processo. Use uma conta ativada e uma pousada de teste. O cenário integrado faz login
-e consulta o catálogo. As credenciais pertencem ao processo de teste e ficam fora
+e consulta catálogo, agenda, reservas e configurações. Se `localhost:3000` estiver
+em uso, defina `E2E_PORT` com uma porta livre e inclua a origem correspondente
+no CORS do backend. As credenciais pertencem ao processo de teste e ficam fora
 das variáveis `VITE_*`.
 
 O andamento, as verificações e o próximo passo estão em [docs/PROGRESS.md](docs/PROGRESS.md).

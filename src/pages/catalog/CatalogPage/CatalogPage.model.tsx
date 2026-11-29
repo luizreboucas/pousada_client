@@ -4,7 +4,8 @@ import { ApiError, errorMessage, StaleContextError } from '../../../api/api-erro
 import { catalogPageSize } from '../../../api/catalog/catalog.api';
 import { useScope, type ActiveScope } from '../../../app/scope/scope';
 import { useServices } from '../../../app/services';
-import { catalogInput, editorFields, formatRate, statuses, tabs, targetValue, units, type CatalogRow, type Kind } from './catalog-form';
+import { formatRate, units } from '../../../utils/pricing';
+import { catalogInput, editorFields, statuses, tabs, targetValue, type CatalogRow, type Kind } from './catalog-form';
 
 function useCatalogList<Row extends CatalogRow>(
   kind: Kind, scope: ActiveScope,

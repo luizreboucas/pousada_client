@@ -5,7 +5,7 @@ const password = process.env.E2E_PASSWORD;
 const tenant = process.env.E2E_TENANT_ID;
 const property = process.env.E2E_PROPERTY_ID;
 
-test('entra com a API real e consulta o catálogo da pousada selecionada', async ({ page, isMobile }) => {
+test('entra com a API real e consulta catálogo, agenda, reservas e configurações do piloto', async ({ page, isMobile }) => {
   test.skip(!email || !password || !tenant || !property,
     'Configure E2E_EMAIL, E2E_PASSWORD, E2E_TENANT_ID e E2E_PROPERTY_ID para um ambiente de teste.');
 
@@ -44,4 +44,17 @@ test('entra com a API real e consulta o catálogo da pousada selecionada', async
   const bookingList = page.waitForResponse((response) => new URL(response.url()).pathname === bookingsPath);
   await page.getByRole('link', { name: 'Reservas e solicitações' }).click();
   expect((await bookingList).ok()).toBeTruthy();
+  const settingsPath = `/api/v1/tenants/${tenant}`;
+  const settingsRead = (endpoint: string) => page.waitForResponse((response) => new URL(response.url()).pathname === settingsPath + endpoint);
+  const members = settingsRead('/members');
+  if (isMobile) await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
+  await page.getByRole('link', { name: 'Configurações', exact: true }).click();
+  expect((await members).ok()).toBeTruthy();
+  const grants = settingsRead('/support-grants');
+  await page.getByRole('button', { name: 'Suporte', exact: true }).click();
+  expect((await grants).ok()).toBeTruthy();
+  const readiness = settingsRead('/closure-readiness');
+  await page.getByRole('link', { name: 'Privacidade e dados' }).click();
+  expect((await readiness).ok()).toBeTruthy();
+  await expect(page.getByRole('heading', { name: 'Encerramento da empresa' })).toBeVisible();
 });

@@ -5,7 +5,7 @@ import { useScope } from '../../../app/scope/scope';
 import { useServices, type Services } from '../../../app/services';
 import { ApiError, errorMessage, StaleContextError } from '../../../api/api-error';
 import { catalogPageSize } from '../../../api/catalog/catalog.api';
-import { formatRate, units } from '../../catalog/CatalogPage/catalog-form';
+import { formatRate, units } from '../../../utils/pricing';
 import { periodLabel } from '../../../hooks/reservations/period';
 import { explainOperationError, initialItems, operationPending, parseBooking, type Booking, type Draft, type Item, type Request } from './booking-form';
 

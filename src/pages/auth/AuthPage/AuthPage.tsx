@@ -4,7 +4,7 @@ import { Icon } from '../../../components/common/Icon/Icon';
 
 export function AuthPage() {
   const vm = useAuthPage();
-  if (vm.authenticated && !vm.invitation) return <Navigate to="/contexto" replace />;
+  if (vm.authenticated && !vm.invitation) return <Navigate to={vm.destination} replace />;
   return <main className="access-shell">
     <Link to="/entrar" className="access-brand"><Icon name="leaf" /><span>Recepção</span></Link>
     <section className="panel form-panel access-panel" aria-labelledby="auth-title">

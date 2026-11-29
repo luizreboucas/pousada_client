@@ -48,6 +48,7 @@ test('conflito de bloqueio atualiza a agenda e mantém a orientação', async ({
   await dialog.getByRole('button', { name: 'Cancelar' }).click();
   await expect(page.getByText('Capacidade livre mínima 0').first()).toBeVisible();
   expect(reads).toBeGreaterThanOrEqual(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
 test('prévia, criação e confirmação com 202 preservam a reserva se o envio falhar', async ({ page, isMobile }) => {

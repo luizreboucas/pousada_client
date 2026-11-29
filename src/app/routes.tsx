@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { AuthPage } from '../pages/auth/AuthPage/AuthPage';
 import { ContextPage } from '../pages/auth/ContextPage/ContextPage';
 import { AppGate } from '../components/layout/AppGate/AppGate';
@@ -11,6 +11,14 @@ import { AgendaPage } from '../pages/reservations/AgendaPage/AgendaPage';
 
 import { BookingsPage } from '../pages/reservations/BookingsPage/BookingsPage';
 
+import { SettingsPage } from '../pages/settings/SettingsPage/SettingsPage';
+import { PrivacyPage } from '../pages/settings/PrivacyPage/PrivacyPage';
+
+function PrivacyRoute() {
+  const { tenantId } = useParams();
+  return <PrivacyPage key={tenantId} />;
+}
+
 export function AppRoutes() {
   return <Routes>
     <Route path="/entrar" element={<AuthPage key="login" />} />
@@ -20,6 +28,7 @@ export function AppRoutes() {
     <Route path="/auth/activation/confirm" element={<AuthPage key="activation" />} />
     <Route path="/auth/recovery/confirm" element={<AuthPage key="recovery" />} />
     <Route path="/invitations/accept" element={<AuthPage key="invitation" />} />
+    <Route path="/privacidade/:tenantId" element={<PrivacyRoute />} />
     <Route path="/contexto" element={<ContextPage />} />
     <Route element={<AppGate />}>
       <Route index element={<Navigate to="/conversas" replace />} />
@@ -29,7 +38,7 @@ export function AppRoutes() {
       <Route path="/documentos" element={<DocumentsPage />} />
       <Route path="/assistente" element={<AgentPage />} />
       <Route path="/catalogo" element={<CatalogPage />} />
-      <Route path="/configuracoes" element={<UnavailablePage />} />
+      <Route path="/configuracoes" element={<SettingsPage />} />
       <Route path="*" element={<UnavailablePage />} />
     </Route>
   </Routes>;

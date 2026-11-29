@@ -17,7 +17,7 @@ O responsável autorizou push de cada etapa para
 | 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
 | 4. FE-003: documentos e assistente | Implementação principal verificada; aceite real pendente | `npm run check`: 20 testes, tipagem, lint e build. Cadastro, processamento/publicação e configuração/simulação/ativação verificados em navegador com API sintética. |
 | 5. FE-004: catálogo, agenda e reservas | Implementada; aceite real pendente | Catálogo, agenda, bloqueios, solicitações e reservas manuais. Prova crítica em desktop e celular com API simulada. |
-| 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
+| 6. FE-005: equipe, marca, privacidade e suporte | Implementada; aceite real em verificação | Fluxos disponíveis em Configurações. Provas de interação em desktop e celular. |
 
 ## Verificado
 
@@ -193,3 +193,33 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
 | Tema, logo, prévia e restauração | Marca segue o tenant. Validar contraste, formatos e teclado. | Prévia oficial com cores do servidor, leitura privada do logo, atualização do cabeçalho e foco nos controles. |
 | Exportação e encerramento | Usuário distingue encerramento de exclusão e vê estado confirmado. | Conferir nova autenticação, download privado, carência e consulta do recibo quando o contexto operacional fica indisponível. |
 | Concessão, listagem e revogação de suporte | Acesso depende de concessão explícita. | Verificar identidade do operador, pousada, escopo, prazo e estado retornado. |
+
+
+## Checkpoint FE-005 — equipe, marca, privacidade e suporte
+
+- Equipe tem convites com estado do servidor, revogação, mudança de papel/situação
+  e transferência de titularidade. A autorização é reconsultada após uma alteração.
+- Marca aplica o tema por empresa. A prévia usa o contrato de contraste, o logo é
+  privado e o envio aceita JPG, PNG e WebP. Restauração e gravação usam versão.
+- Exportação confirma a senha antes do pedido e novamente antes do ZIP. O acesso
+  temporário segue os headers do contrato. A UI mantém senha e tokens fora do URL.
+- Encerramento mostra pendências, carência, recibo e desistência. O proprietário pode
+  reabrir o endereço do recibo após entrar novamente, mesmo que a empresa esteja
+  fora da seleção operacional.
+- Suporte usa concessão explícita por operador, pousada, escopo e prazo. A lista
+  mostra o estado retornado e a revogação exige confirmação.
+- `npm run check` passou com 36 testes unitários, tipagem, lint e build. A suíte
+  Playwright passou em 12 casos simulados, incluindo desktop e celular.
+- Validação automatizada cobre a perda de permissões no painel e em link direto,
+  prévia da marca pelo teclado, concessão/revogação e retomada do recibo.
+- A API não lista exportações ou encerramentos por empresa neste recorte. O painel
+  aceita consulta por protocolo e preserva o protocolo no endereço do recibo.
+
+## Dependências para continuar
+
+- O aceite integrado do piloto pertence à IMP-018. Fluxos de provedores reais,
+  como mensagens do WhatsApp, embeddings e simulação com LLM, exigem ambiente
+  de teste com as integrações correspondentes.
+- FE-006 depende de IMP-019/020 e do contrato verificável de cadastro, trial e
+  assinatura. O roadmap do backend mantém essas entregas como planejadas.
+  FE-007 e FE-008 também dependem de pacotes de backend ainda planejados.

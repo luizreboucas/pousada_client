@@ -7,7 +7,7 @@ export function AppLayout() {
   return <><a className="skip-link" href="#content">Ir para o conteúdo</a><div className={vm.appClass}>
     <button type="button" className="nav-scrim" onClick={vm.closeMenu} aria-label="Fechar menu lateral" tabIndex={-1} />
     <aside ref={vm.sidebar} className="sidebar" aria-label="Empresa, navegação e perfil" id="sidebar">
-      <div className="workspace-brand"><span className="workspace-mark"><Icon name="leaf" /></span><div className="workspace-brand-name"><strong>{vm.scope.tenant.name}</strong><span title={vm.scope.property.name}>{vm.scope.property.name}</span></div></div>
+      <div className="workspace-brand"><span className="workspace-mark">{vm.hasLogo ? <img className="workspace-logo" alt="" ref={vm.logoRef} /> : <Icon name="leaf" />}</span><div className="workspace-brand-name"><strong>{vm.scope.tenant.name}</strong><span title={vm.scope.property.name}>{vm.scope.property.name}</span></div></div>
       <nav aria-label="Menu principal">
         {vm.operationItems.map((item) => <NavLink key={item.to} to={item.to} onClick={vm.navigate} className={({ isActive }) => `nav-item${isActive ? ' selected' : ''}`}><Icon name={item.icon} /><span>{item.label}</span></NavLink>)}
         <div className="nav-group-label">Conhecimento</div>

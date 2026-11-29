@@ -5,8 +5,6 @@ type S = components['schemas'];
 export type Booking = S['BookingResponse'];
 export type Request = S['RequestResponse'];
 export type Draft = { mode: 'create' | 'amend' | 'confirm'; booking?: Booking; request?: Request };
-export type AllocationOption = Pick<S['ResourceResponse'], 'id' | 'name' | 'occupancy_basis' | 'status'>;
-export type ServiceOption = Pick<S['ServiceResponse'], 'id' | 'name' | 'requires_schedule' | 'inventory_resource_id' | 'status'>;
 export type Item = {
   key: number; target: string; basis: S['OccupancyBasis'] | ''; start: string; end: string;
   quantity: number; partySize: number | null; parts: (Partial<S['PricePartInput']> & { key: number })[];

@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { catalogInput, editorFields, formatRate, type CatalogRow } from './catalog-form';
+import { formatRate } from '../../../utils/pricing';
+import { catalogInput, editorFields, type CatalogRow } from './catalog-form';
 
 it('preserva comodidades e vínculo existente quando edita um recurso', () => {
   const row: CatalogRow = {

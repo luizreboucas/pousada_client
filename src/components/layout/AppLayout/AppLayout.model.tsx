@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useServices } from '../../../app/services';
 import { useScope } from '../../../app/scope/scope';
 import { useSession } from '../../../app/session/session.model';
+import { useBlobImage } from '../../../hooks/useBlobImage';
 import { useLogout } from '../../../hooks/session/identity.model';
 import { initials, roleLabels } from '../../../utils/format';
 import { themeProperties } from '../../../utils/theme';
@@ -17,7 +18,7 @@ const navigation = [
 ];
 
 export function useAppLayout() {
-  const { tenancy, session, agents, conversations } = useServices();
+  const { tenancy, session, agents, conversations, settings } = useServices();
   const snapshot = useSession();
   const scope = useScope();
   const location = useLocation();
@@ -32,6 +33,12 @@ export function useAppLayout() {
   const agent = useQuery({ queryKey: [...scope.queryKey, 'agent'], queryFn: ({ signal }) => agents.get(scope.tenant.id, signal), staleTime: 30_000, refetchOnWindowFocus: false });
   const notifications = useQuery({ queryKey: [...scope.queryKey, 'notifications'], queryFn: ({ signal }) => conversations.notifications(scope.tenant.id, signal), enabled: scope.authorization.permissions.read_conversations, refetchInterval: 30_000 });
   const brand = useQuery({ queryKey: [...scope.queryKey, 'branding'], queryFn: ({ signal }) => tenancy.branding(scope.tenant.id, signal), staleTime: 60_000 });
+  const logo = useQuery({
+    queryKey: [...scope.queryKey, 'brand-logo', brand.data?.logo_file_id],
+    queryFn: ({ signal }) => settings.logo(scope.tenant.id, brand.data!.logo_file_id!, signal),
+    enabled: !!brand.data?.logo_file_id,
+  });
+  const logoRef = useBlobImage(logo.data);
   useEffect(() => {
     // Versão zero é o padrão não personalizado do backend; a referência aprovada
     // define a identidade inicial. Personalizações salvas passam a governar as cores.
@@ -61,7 +68,7 @@ export function useAppLayout() {
   const items = navigation.filter((item) => item.to !== '/conversas' || scope.authorization.permissions.read_conversations);
   const title = navigation.find((item) => location.pathname.startsWith(item.to))?.label ?? 'Configurações';
   return {
-    scope, operationItems: items.filter((item) => item.group === 'operation'), knowledgeItems: items.filter((item) => item.group === 'knowledge'), title, collapsed, mobileOpen, menuButton, sidebar, content, agent, notifications, notificationMenu,
+    scope, hasLogo: !!logo.data, logoRef, operationItems: items.filter((item) => item.group === 'operation'), knowledgeItems: items.filter((item) => item.group === 'knowledge'), title, collapsed, mobileOpen, menuButton, sidebar, content, agent, notifications, notificationMenu,
     unreadNotifications: notifications.data?.filter((item) => !item.read_at).length ?? 0,
     openNotification: (conversationId: string | null) => {
       if (notificationMenu.current) notificationMenu.current.open = false;
