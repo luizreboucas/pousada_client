@@ -13,3 +13,16 @@
 .notifications-menu>div{width:280px;max-height:420px;overflow:auto;color:var(--text)}.notifications-menu>div>strong{display:block;font-size:13px;padding:8px 10px}.notifications-menu>div>p{font-size:12px;padding:8px 10px;margin:0}.notifications-menu summary{position:relative}.notification-count{position:absolute;right:-4px;top:-3px;border-radius:5px;background:var(--brand);color:var(--on-brand);padding:0 4px;font-size:10px}.notification-dot{width:5px;height:5px;flex:none;border-radius:50%;background:var(--brand);margin-left:auto}
 .sr-only{left:0;top:0}.table-wrap{position:relative;max-width:100%;overflow-x:auto}.records-layout>*{min-width:0}
 .workspace-brand-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-menu>summary{min-width:28px;min-height:28px}.account-menu>div{top:auto;bottom:34px;right:0;width:190px;color:var(--text)}
+
+.catalog-photo-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+}
+
+.catalog-policy-text {
+  max-width: 55ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

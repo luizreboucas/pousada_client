@@ -18,12 +18,21 @@ test('entra com a API real e consulta o catálogo da pousada selecionada', async
   await page.getByRole('button', { name: 'Abrir pousada' }).click();
   await expect(page).toHaveURL(/\/conversas$/);
 
-  const response = page.waitForResponse((res) =>
-    new URL(res.url()).pathname === `/api/v1/tenants/${tenant}/properties/${property}/catalog/resource-types`
-      && res.request().method() === 'GET');
+  const catalogPath = `/api/v1/tenants/${tenant}/properties/${property}/catalog`;
+  const read = (section: string) => page.waitForResponse((res) =>
+    new URL(res.url()).pathname === `${catalogPath}/${section}` && res.request().method() === 'GET');
+  const categories = read('resource-types');
   if (isMobile) await page.getByRole('button', { name: 'Abrir menu', exact: true }).click();
   await page.getByRole('link', { name: 'Catálogo', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Catálogo' })).toBeVisible();
-  expect((await response).ok()).toBeTruthy();
-  await expect(page.getByRole('region', { name: 'Categorias' })).toBeVisible();
+  expect((await categories).ok()).toBeTruthy();
+  for (const [section, name] of [['rates', 'Tarifas'], ['policies', 'Políticas'], ['media', 'Fotos']] as const) {
+    const response = read(section);
+    await page.getByRole('button', { name, exact: true }).click();
+    const result = await response;
+    expect(result.ok()).toBeTruthy();
+    const payload = await result.json();
+    expect(section === 'media' ? Array.isArray(payload.items) : Array.isArray(payload)).toBeTruthy();
+    await expect(page.getByRole('region', { name })).toBeVisible();
+  }
 });

@@ -16,7 +16,7 @@ O responsável autorizou push de cada etapa para
 | 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
 | 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
 | 4. FE-003: documentos e assistente | Implementação principal verificada; aceite real pendente | `npm run check`: 20 testes, tipagem, lint e build. Cadastro, processamento/publicação e configuração/simulação/ativação verificados em navegador com API sintética. |
-| 5. FE-004: catálogo, agenda e reservas | Em andamento | Cadastro de categorias, recursos e serviços disponível em `/catalogo`. |
+| 5. FE-004: catálogo, agenda e reservas | Em andamento | Categorias, recursos, serviços, fotos, tarifas e políticas disponíveis em `/catalogo`. Agenda e reservas pendentes. |
 | 6. FE-005: equipe, marca e privacidade | Pendente | Conforme roadmap e contratos. |
 
 ## Verificado
@@ -145,9 +145,26 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
   lista e arquivamento. Os dois casos contra a API real ficaram pendentes de API
   local e conta de teste ativada, conforme o README.
 
+## Checkpoint FE-004 — fotos, tarifas e políticas
+
+- Fotos comerciais usam upload multipart privado no tenant, associação na pousada e
+  prévia autenticada. Nova tentativa no mesmo formulário reaproveita o arquivo
+  quando o upload já foi aceito e a associação falhou.
+- Tarifas aceitam um alvo (categoria ou serviço), moeda, unidade e vigência por
+  data. O formulário usa unidades monetárias mínimas e limita o valor ao maior
+  inteiro seguro do navegador. Valores maiores recebidos ficam sinalizados, com
+  edição desabilitada para evitar arredondamento.
+- Políticas e fotos podem ter escopo geral ou um alvo. Suas vigências são instantes
+  UTC, com fim exclusivo. Edição e arquivamento usam a versão esperada.
+- `npm run check` passa com tipagem, lint, 31 testes unitários e build.
+- Playwright passou em quatro casos com API simulada nos dois tamanhos de tela.
+  A prova comercial cobre criação de tarifa e política, upload, nova tentativa de
+  associação sem novo upload e prévia privada da foto. Os dois casos de leitura
+  contra a API real aguardam ambiente e conta de teste.
+
 ## Próxima retomada: FE-004
 
-1. Completar o catálogo com fotos, tarifas e políticas e validar os cadastros com a API real.
+1. Validar o catálogo contra a API real com conta e pousada de teste.
 2. Implementar a camada `api/reservations/` usando o OpenAPI existente.
 3. Implementar agenda e disponibilidade com `tenant_id` e `property_id` explícitos,
    respeitando datas de estadia e instantes com fuso para horários.

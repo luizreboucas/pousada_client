@@ -45,3 +45,39 @@ describe('contrato HTTP do catálogo', () => {
     expect(request).toMatchObject({ method: 'DELETE', body: '{"expected_version":8}' });
   });
 });
+
+
+describe('mídia comercial', () => {
+  it('envia arquivo privado com a finalidade de mídia comercial', async () => {
+    const { catalog, fetcher } = setup();
+    fetcher.mockResolvedValue(Response.json({ id: 'file-id' }, { status: 201 }));
+    await expect(catalog.uploadPhoto(property.tenantId, new File(['fixture'], 'chale.png', { type: 'image/png' })))
+      .resolves.toMatchObject({ id: 'file-id' });
+    const [url, request] = fetcher.mock.calls[0]!;
+    expect(String(url)).toBe('http://api.test/api/v1/tenants/tenant-1/files');
+    expect(request?.method).toBe('POST');
+    const payload = request?.body as FormData;
+    expect(payload.get('purpose')).toBe('commercial_media');
+    expect(payload.get('file')).toMatchObject({ name: 'chale.png', type: 'image/png' });
+    expect(new Headers(request?.headers).has('Content-Type')).toBe(false);
+  });
+
+  it('preserva a próxima página mesmo quando o servidor devolve zero fotos', async () => {
+    const { catalog, fetcher } = setup();
+    fetcher.mockResolvedValue(Response.json({ items: [], next_offset: 100 }));
+    await expect(catalog.media.list(property, 50)).resolves.toEqual({ items: [], next_offset: 100 });
+    expect(String(fetcher.mock.calls[0]![0])).toBe(`${base}/media?limit=50&offset=50`);
+  });
+
+  it('consulta o conteúdo privado com Bearer e cancelamento', async () => {
+    const { catalog, fetcher } = setup();
+    fetcher.mockResolvedValue(new Response('fixture', { headers: { 'content-type': 'image/png' } }));
+    const signal = new AbortController().signal;
+    const result = await catalog.media.content(property, 'photo-id', signal);
+    expect(result.type).toBe('image/png');
+    const [url, request] = fetcher.mock.calls[0]!;
+    expect(String(url)).toBe(`${base}/media/photo-id/content`);
+    expect(new Headers(request?.headers).get('Authorization')).toBe('Bearer test-token');
+    expect(request?.signal).toBe(signal);
+  });
+});
