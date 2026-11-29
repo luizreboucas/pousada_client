@@ -16,8 +16,8 @@ O responsável autorizou push de cada etapa para
 | 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
 | 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
 | 4. FE-003: documentos e assistente | Implementação principal verificada; aceite real pendente | `npm run check`: 20 testes, tipagem, lint e build. Cadastro, processamento/publicação e configuração/simulação/ativação verificados em navegador com API sintética. |
-| 5. FE-004: catálogo, agenda e reservas | Implementada; aceite real pendente | Catálogo, agenda, bloqueios, solicitações e reservas manuais. Prova crítica em desktop e celular com API simulada. |
-| 6. FE-005: equipe, marca, privacidade e suporte | Implementada; aceite real em verificação | Fluxos disponíveis em Configurações. Provas de interação em desktop e celular. |
+| 5. FE-004: catálogo, agenda e reservas | Implementada; leitura integrada aprovada | Catálogo, agenda, bloqueios, solicitações e reservas manuais. Gravações críticas provadas com API simulada. |
+| 6. FE-005: equipe, marca, privacidade e suporte | Implementada; leitura integrada aprovada | Equipe, marca, privacidade e suporte. Gravações críticas provadas com API simulada. |
 
 ## Verificado
 
@@ -174,8 +174,9 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
   envio mantém a reserva confirmada. As provas de agenda e reserva passaram em
   desktop e celular com respostas simuladas.
 - `npm run check`: tipagem, lint, 34 testes unitários e build aprovados.
-- Aceite com API e worker reais permanece pendente. Registro financeiro nesta
-  etapa se limita à exigência de pagamento retornada pelo contrato de reservas.
+- Leituras de agenda e reservas passaram contra a API local. O aceite integrado
+  das gravações pertence ao piloto da IMP-018. A condição de pagamento exibida
+  vem do contrato de reservas.
 
 ### Mapa de aceite antes da implementação de agenda e reservas
 
@@ -212,8 +213,21 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
   Playwright passou em 12 casos simulados, incluindo desktop e celular.
 - Validação automatizada cobre a perda de permissões no painel e em link direto,
   prévia da marca pelo teclado, concessão/revogação e retomada do recibo.
-- A API não lista exportações ou encerramentos por empresa neste recorte. O painel
-  aceita consulta por protocolo e preserva o protocolo no endereço do recibo.
+- A consulta de exportações e encerramentos é por protocolo. O painel mantém o
+  protocolo no endereço do recibo, que pode ser reaberto depois do login.
+
+## Prova integrada local
+
+- PostgreSQL 17 e Mailpit foram executados em um projeto Compose isolado. A API e
+  o worker rodaram em Ubuntu no WSL porque o armazenamento do backend usa
+  `fcntl`. O OpenAPI servido correspondeu ao snapshot do backend.
+- A conta fictícia foi ativada com e-mail entregue pelo worker real ao Mailpit.
+  `npm run test:e2e` passou nos 14 casos. Os dois casos integrados fizeram login
+  pelo frontend e leram catálogo, agenda, reservas, equipe, concessões e
+  pendências de encerramento em desktop e celular. Os outros 12 casos usaram
+  respostas simuladas, incluindo as gravações de reserva e de privacidade.
+- O backend permaneceu com a árvore Git limpa. É possível repetir a prova
+  configurando as variáveis `E2E_*` do README para uma conta de teste ativa.
 
 ## Dependências para continuar
 
