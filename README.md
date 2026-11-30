@@ -18,6 +18,7 @@ os estilos e ícones originais de `recepcao.html` sem alterá-lo.
 Para testes de navegador, instale o Chromium com `npx playwright install --no-shell chromium`
 e execute `npm run test:e2e`. O cenário simulado roda em desktop e celular com
 respostas HTTP controladas pelo teste e um Vite exclusivo em `localhost:4317`.
+O workflow `Frontend CI` executa essa regressão e `npm run check` em push e pull request.
 Para executar também o cenário integrado com o Vite em `localhost:3000`,
 inicie a API de desenvolvimento, configure `VITE_API_BASE_URL` se necessário e defina
 `E2E_EMAIL`, `E2E_PASSWORD`, `E2E_TENANT_ID` e `E2E_PROPERTY_ID` no ambiente do
@@ -26,6 +27,14 @@ e consulta catálogo, agenda, reservas e configurações. Se `localhost:3000` es
 em uso, defina `E2E_PORT` com uma porta livre e inclua a origem correspondente
 no CORS do backend. As credenciais pertencem ao processo de teste e ficam fora
 das variáveis `VITE_*`.
+
+Para a prova sem provedores da IMP-018, provisione dois tenants fictícios recém-criados
+sem assistente e sem canal, com a mesma conta proprietária já ativada. Use a API
+em `http://127.0.0.1:<porta>`, indique o tenant e a pousada de desktop nas variáveis
+acima e defina `E2E_OFFLINE_MOBILE_TENANT_ID` e `E2E_OFFLINE_MOBILE_PROPERTY_ID`
+para o segundo tenant. Com `E2E_PILOT_OFFLINE=isolated`, execute
+`npm run test:e2e -- pilot-offline.real.spec.ts --workers=1`. A prova grava a primeira
+versão e simula uma pergunta em cada tenant. Use tenants novos a cada ensaio.
 
 O andamento, as verificações e o próximo passo estão em [docs/PROGRESS.md](docs/PROGRESS.md).
 Cada etapa é registrada em commit na `main` e enviada ao remoto

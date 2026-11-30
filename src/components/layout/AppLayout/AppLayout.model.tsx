@@ -5,6 +5,7 @@ import { useServices } from '../../../app/services';
 import { useScope } from '../../../app/scope/scope';
 import { useSession } from '../../../app/session/session.model';
 import { useBlobImage } from '../../../hooks/useBlobImage';
+import { useAgentConfiguration } from '../../../hooks/agents/useAgentConfiguration';
 import { useLogout } from '../../../hooks/session/identity.model';
 import { initials, roleLabels } from '../../../utils/format';
 import { themeProperties } from '../../../utils/theme';
@@ -18,7 +19,7 @@ const navigation = [
 ];
 
 export function useAppLayout() {
-  const { tenancy, session, agents, conversations, settings } = useServices();
+  const { tenancy, session, conversations, settings } = useServices();
   const snapshot = useSession();
   const scope = useScope();
   const location = useLocation();
@@ -30,7 +31,7 @@ export function useAppLayout() {
   const sidebar = useRef<HTMLElement>(null);
   const content = useRef<HTMLElement>(null);
   const notificationMenu = useRef<HTMLDetailsElement>(null);
-  const agent = useQuery({ queryKey: [...scope.queryKey, 'agent'], queryFn: ({ signal }) => agents.get(scope.tenant.id, signal), staleTime: 30_000, refetchOnWindowFocus: false });
+  const { agent } = useAgentConfiguration();
   const notifications = useQuery({ queryKey: [...scope.queryKey, 'notifications'], queryFn: ({ signal }) => conversations.notifications(scope.tenant.id, signal), enabled: scope.authorization.permissions.read_conversations, refetchInterval: 30_000 });
   const brand = useQuery({ queryKey: [...scope.queryKey, 'branding'], queryFn: ({ signal }) => tenancy.branding(scope.tenant.id, signal), staleTime: 60_000 });
   const logo = useQuery({

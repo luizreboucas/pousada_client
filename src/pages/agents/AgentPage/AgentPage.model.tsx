@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useScope } from '../../../app/scope/scope';
 import { useServices } from '../../../app/services';
 import { errorMessage } from '../../../api/api-error';
+import { useAgentConfiguration } from '../../../hooks/agents/useAgentConfiguration';
 
 const handoffLabels: Record<string, string> = {
   runtime_not_configured: 'O modelo de IA ainda não está configurado para esta versão.',
@@ -18,19 +19,20 @@ export function useAgentPage() {
   const { agents: api, session } = useServices();
   const scope = useScope();
   const client = useQueryClient();
-  const key = [...scope.queryKey, 'agent'];
+  const { agent, canManage, key } = useAgentConfiguration();
   const [confirmActivation, setConfirmActivation] = useState(false);
   const [notice, setNotice] = useState('');
   const [runId, setRunId] = useState('');
   const simulationIntent = useRef({ signature: '', key: '' });
-  const agent = useQuery({ queryKey: key, queryFn: ({ signal }) => api.get(scope.tenant.id, signal), refetchOnWindowFocus: false, staleTime: 30_000 });
-  const canManage = ['owner', 'manager'].includes(scope.authorization.membership.role);
   const invalidate = () => { if (session.isCurrent(scope.revision)) void client.invalidateQueries({ queryKey: key }); };
   const save = useMutation({
     mutationFn: async (form: FormData) => api.save(scope.tenant.id, {
-      expected_revision: agent.data!.revision,
+      expected_revision: agent.data?.revision ?? 0,
       configuration: {
-        ...agent.data!.current_version.configuration,
+        timeout_seconds: 20,
+        max_context_chars: 16000,
+        max_output_tokens: 1024,
+        ...agent.data?.current_version.configuration,
         assistant_name: String(form.get('name') ?? '').trim(),
         presentation: String(form.get('presentation') ?? '').trim(),
         language: String(form.get('language') ?? 'pt-BR').trim(),
@@ -72,7 +74,12 @@ export function useAgentPage() {
     error: save.error || toggle.error ? errorMessage(save.error ?? toggle.error) : '',
     handoff: output?.handoff_code ? handoffLabels[output.handoff_code] ?? 'Essa pergunta seria encaminhada para a equipe.' : '',
     expired: output && ['content_expired', 'content_removed'].includes(output.status),
-    submit: (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setNotice(''); save.mutate(new FormData(event.currentTarget)); },
+    submit: (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      if (!canManage || !agent.isSuccess) return;
+      setNotice('');
+      save.mutate(new FormData(event.currentTarget));
+    },
     test: (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault(); const question = String(new FormData(event.currentTarget).get('question') ?? '').trim();
       if (question) { setRunId(''); simulation.mutate(question); }

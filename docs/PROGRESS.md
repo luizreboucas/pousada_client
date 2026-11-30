@@ -249,3 +249,17 @@ matriz de evidências estão em `agente_pousada/SDD/specs/018-pilot-acceptance/`
 O G1 ainda precisa de canal e modelos autorizados, validação na VPS e avaliação
 do cliente. A comunicação de reserva foi verificada no estado real de ação
 manual do piloto local.
+
+## IMP-018 — preparação sem provedores
+
+`pilot-offline.real.spec.ts` passou em desktop e celular com tenants novos,
+PostgreSQL e API reais em Compose. A FE-002 exibiu a caixa sem conversas e sem
+canal. A FE-003 exibiu a indisponibilidade do índice, salvou a primeira versão do
+assistente em estado pausado e executou a simulação com `runtime_not_configured`.
+A criação segue o contrato de revisão inicial zero. `npm run check` passou com
+tipagem, lint, 36 testes e build.
+
+O workflow `Frontend CI` inclui `npm ci`, a checagem do projeto e 12 casos de
+navegador com respostas controladas. Os comandos passaram em contêiner Linux
+com Node 24. A execução hospedada fica pendente da publicação do workflow.
+As provas reais de canal, publicação e resposta com fonte continuam em T007.
