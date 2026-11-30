@@ -10,6 +10,6 @@ export function createIdentityApi(http: HttpClient) {
     logout: () => http.request<void>('/api/v1/auth/logout', { method: 'POST' }),
     requestEmail: (purpose: 'activation' | 'recovery', body: Schema['EmailInput']) => http.request<Record<string, string>>(`/api/v1/auth/${purpose}/request`, { method: 'POST', body, authenticated: false }),
     confirmEmail: (purpose: 'activation' | 'recovery', body: Schema['ConfirmInput']) => http.request<void>(`/api/v1/auth/${purpose}/confirm`, { method: 'POST', body, authenticated: false }),
-    acceptInvitation: (body: Schema['AcceptInvitationInput'], authenticated = false) => http.request<Schema['MembershipResponse']>('/api/v1/invitations/accept', { method: 'POST', body, authenticated }),
+    acceptInvitation: (body: Schema['AcceptInvitationInput'], authenticated = false) => http.request<Record<string, string>>('/api/v1/invitations/accept', { method: 'POST', body, authenticated }),
   };
 }

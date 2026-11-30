@@ -16,8 +16,8 @@ O responsável autorizou push de cada etapa para
 | 2. FE-001: sessão, acesso, contexto e layout | Implementada; aceite com API real pendente | `npm run check` aprovado com 12 testes. Login e contexto verificados no navegador com API sintética; desktop/celular sem overflow. |
 | 3. FE-002: caixa de entrada e atendimento | Implementação principal verificada; aceite real pendente | `npm run check` aprovado com 19 testes. Prova em navegador com API sintética para assumir/enviar/nota/devolver, desktop e celular. |
 | 4. FE-003: documentos e assistente | Implementação principal verificada; aceite real pendente | `npm run check`: 20 testes, tipagem, lint e build. Cadastro, processamento/publicação e configuração/simulação/ativação verificados em navegador com API sintética. |
-| 5. FE-004: catálogo, agenda e reservas | Implementada; leitura integrada aprovada | Catálogo, agenda, bloqueios, solicitações e reservas manuais. Gravações críticas provadas com API simulada. |
-| 6. FE-005: equipe, marca, privacidade e suporte | Implementada; leitura integrada aprovada | Equipe, marca, privacidade e suporte. Gravações críticas provadas com API simulada. |
+| 5. FE-004: catálogo, agenda e reservas | Gravações do piloto validadas localmente | Catálogo, agenda, bloqueios, solicitações e reservas manuais. API e worker reais em desktop e celular. |
+| 6. FE-005: equipe, marca, privacidade e suporte | Gravações do piloto validadas localmente | Equipe, marca, privacidade e suporte. API e worker reais em desktop e celular. |
 
 ## Verificado
 
@@ -237,3 +237,15 @@ menu aberto/fechado, Escape e retorno ao botão, conteúdo começando no topo do
 - FE-006 depende de IMP-019/020 e do contrato verificável de cadastro, trial e
   assinatura. O roadmap do backend mantém essas entregas como planejadas.
   FE-007 e FE-008 também dependem de pacotes de backend ainda planejados.
+
+## IMP-018 — gravações do piloto
+
+A suíte `e2e/imp018.real.spec.ts` passou nos seis casos de desktop e celular com API,
+PostgreSQL, worker e Mailpit reais. Validou gravação de catálogo, agenda, bloqueios,
+solicitação, alteração e disputa de reserva, marca, convite, revogação de membro,
+suporte, exportação ZIP, carência e desistência do encerramento. O roteiro e a
+matriz de evidências estão em `agente_pousada/SDD/specs/018-pilot-acceptance/`.
+
+O G1 ainda precisa de canal e modelos autorizados, validação na VPS e avaliação
+do cliente. A comunicação de reserva foi verificada no estado real de ação
+manual do piloto local.

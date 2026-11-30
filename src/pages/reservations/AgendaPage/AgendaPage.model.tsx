@@ -80,7 +80,7 @@ export function useAgendaPage() {
   };
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!editor || save.isPending || (editor.id && (!block.data || block.isError))) return;
+    if (!editor || save.isPending || (editor.id && (!block.data || block.isError || block.isFetching))) return;
     if (editor.mode === 'create' && save.error instanceof ApiError && [0, 503].includes(save.error.status)) return;
     if (editor.mode === 'release') { save.mutate(new FormData()); return; }
     const form = new FormData(event.currentTarget);
@@ -143,6 +143,7 @@ export function useAgendaPage() {
         ? 'O resultado do bloqueio é incerto. Confira a agenda antes de enviar novamente.'
         : save.error ? errorMessage(save.error) : ''),
     pending: save.isPending,
+    submitDisabled: !!editor?.id && (!block.data || block.isError || block.isFetching),
     open, close: () => { setEditor(null); setAvailabilityDraft(null); }, submit,
     title: editor?.mode === 'edit' ? 'Editar bloqueio' : editor?.mode === 'release' ? 'Liberar bloqueio'
       : editor?.mode === 'availability' ? 'Consultar disponibilidade' : 'Criar bloqueio',

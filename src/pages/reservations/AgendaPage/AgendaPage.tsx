@@ -39,7 +39,7 @@ export function AgendaPage() {
       {vm.agenda.hasNextPage && <button type="button" className="btn load-more" disabled={vm.agenda.isFetchingNextPage}
         onClick={() => void vm.agenda.fetchNextPage()}>Carregar mais recursos</button>}
     </section>
-    <Dialog open={!!vm.editor} title={vm.title} onClose={vm.close} onSubmit={vm.submit} pending={vm.pending}
+    <Dialog open={!!vm.editor} title={vm.title} onClose={vm.close} onSubmit={vm.submit} pending={vm.pending} submitDisabled={vm.submitDisabled}
       submitLabel={vm.editor?.mode === 'availability' ? 'Consultar' : vm.editor?.mode === 'release' ? 'Liberar' : 'Salvar'}>
       {vm.editor && <>
         <p>{vm.editor.resource.name} · {vm.timezone}</p>

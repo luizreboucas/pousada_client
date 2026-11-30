@@ -5,6 +5,7 @@ export interface DialogProps {
   open: boolean;
   title: string;
   pending?: boolean;
+  submitDisabled?: boolean;
   children: ReactNode;
   onClose: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
