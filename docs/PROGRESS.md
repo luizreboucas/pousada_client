@@ -331,3 +331,13 @@ conferidos. Captura editada para leitura, com links de acesso ocultados na caixa
 e-mail. Reservas fictícias canceladas e sessões revogadas ao terminar. Sem SMTP
 externo, envio WhatsApp ou LLM real validados; cinco casos parciais e G1 mantidos.
 Nenhuma nova suíte ampla para esta entrega de mídia/documentação e nenhum deploy.
+
+
+## Revisão do vídeo sem voz em 03/12/2026
+
+A pedido do responsável, o vídeo canônico da API foi substituído por uma versão
+sem voz, com a explicação completa em 42 entradas de legenda sincronizadas.
+Mesmas cenas e pendências, oito capítulos, 4min40, H.264, 1366×858, 4,85MiB.
+Zero streams de áudio, decode integral e quadros de legenda conferidos.
+[Assistir à versão atual](https://github.com/luizreboucas/agente_pousada/blob/main/docs/video-demonstracao-piloto.md).
+Sem alteração de produto, nova suíte de código, mudança de aceite ou deploy.
