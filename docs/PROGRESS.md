@@ -316,3 +316,18 @@ paga nesta rodada. A fixture criou somente tenants/identidades/contato fictício
 - [Relatório, capturas e manifesto da massa](https://github.com/luizreboucas/agente_pousada/blob/main/docs/resultados-testes-locais-2026-12-03.md).
   Próximo passo: concluir os cinco casos parciais e liberar os oito testes externos.
   Atendimento real e G1 seguem sem aceite; não houve deploy.
+
+## Vídeo de demonstração em 03/12/2026
+
+Gravada a UI real em oito capítulos, com dados fictícios, API/worker/PostgreSQL e
+Mailpit reais: entrada/contexto, catálogo, agenda/reserva com prévia e aceite
+humano, comunicação manual, equipe/marca/privacidade, recuperação com entrega na
+caixa local, WhatsApp sem canal e assistente sem modelo/índice. As pendências do
+piloto são explicadas na narração. O Mailpit já existia; não houve código novo.
+
+[Vídeo, texto e legendas](https://github.com/luizreboucas/agente_pousada/blob/main/docs/video-demonstracao-piloto.md):
+4min40, H.264/AAC, 1366×858, aproximadamente9,4MiB; decode completo, áudio e quadros
+conferidos. Captura editada para leitura, com links de acesso ocultados na caixa de
+e-mail. Reservas fictícias canceladas e sessões revogadas ao terminar. Sem SMTP
+externo, envio WhatsApp ou LLM real validados; cinco casos parciais e G1 mantidos.
+Nenhuma nova suíte ampla para esta entrega de mídia/documentação e nenhum deploy.
