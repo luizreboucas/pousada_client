@@ -37,6 +37,10 @@ para o segundo tenant. Com `E2E_PILOT_OFFLINE=isolated`, execute
 versão e simula uma pergunta em cada tenant. Use tenants novos a cada ensaio.
 
 O andamento, as verificações e o próximo passo estão em [docs/PROGRESS.md](docs/PROGRESS.md).
+O [roteiro manual local](https://github.com/luizreboucas/agente_pousada/blob/main/docs/testes-manuais-locais.md)
+reúne a prontidão verificada dos dois repositórios, preparação de dados, passos e
+resultados esperados por jornada. Os casos manuais ainda precisam de execução;
+reservas exigem contato fictício existente, que o seed padrão da API não cria.
 Cada etapa é registrada em commit na `main` e enviada ao remoto
 `https://github.com/luizreboucas/pousada_client.git`, conforme autorização do responsável.
 

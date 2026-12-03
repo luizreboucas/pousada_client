@@ -263,3 +263,29 @@ O workflow `Frontend CI` inclui `npm ci`, a checagem do projeto e 12 casos de
 navegador com respostas controladas. Os comandos passaram em contêiner Linux
 com Node 24. A execução hospedada fica pendente da publicação do workflow.
 As provas reais de canal, publicação e resposta com fonte continuam em T007.
+
+## Preparação dos testes manuais em 03/12/2026
+
+- Frontend atualizado por `git pull --ff-only` de `57d2f5c` para `f9b62c3`; API
+  de `b75f00df` para `46b4cce6`. Nenhum conflito ou alteração de comportamento.
+- `npm ci --no-audit --no-fund` concluído; `npm run check` aprovado com 36 testes,
+  tipagem, lint e build. Node 24.12.0. `npm run test:e2e --
+  '.*\.mock\.spec\.ts' --workers=1` passou nos 12 casos desktop/celular com
+  respostas simuladas, após instalar o Chromium exigido pelo lock atual.
+  A primeira tentativa falhou por ausência do executável, antes dos passos de UI.
+- API também passou em 35 testes focais, head Alembic0080 e comparação dos
+  contratos. API8000, Vite3000 e worker nativos iniciados; GETs reais de
+  health/ready/painel/Mailpit e CORS para `http://localhost:3000` aprovados.
+  Isso não repete as provas integradas anteriores de gravação ou atendimento.
+- [Roteiro manual mantido na API](https://github.com/luizreboucas/agente_pousada/blob/main/docs/testes-manuais-locais.md):
+  23 casos locais e oito condicionados às integrações, com pré-condições,
+  resultados esperados e modelo de evidências. Nenhum desses casos manuais foi
+  aprovado nesta preparação. Não houve alteração de código da aplicação.
+- Massa local insuficiente para a bateria completa: uma empresa, duas pousadas,
+  um usuário e zero contatos/conversas. O formulário de reserva exige contato
+  existente; a API pública não oferece cadastro manual de contato e o seed não
+  cria esse dado. Preparar fixture fictícia isolada antes de testar reservas,
+  segunda empresa para isolamento e operador/tenant próprios conforme o caso.
+- Twilio, LLM, embeddings/índice e avaliação da cliente seguem pendentes para
+  fechamento do piloto. Próximo passo: provisionar a massa e executar a primeira
+  rodada manual com registro dos resultados. Deploy não integra este pedido.
