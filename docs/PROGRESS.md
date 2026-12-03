@@ -289,3 +289,30 @@ As provas reais de canal, publicação e resposta com fonte continuam em T007.
 - Twilio, LLM, embeddings/índice e avaliação da cliente seguem pendentes para
   fechamento do piloto. Próximo passo: provisionar a massa e executar a primeira
   rodada manual com registro dos resultados. Deploy não integra este pedido.
+
+## Execução do roteiro local em 03/12/2026
+
+O responsável pediu a execução. Com frontend `46a86de` e API `5bcfc67d`, o agente
+operou o navegador e fez verificações HTTP auxiliares contra a API/worker,
+PostgreSQL e Mailpit reais. Nenhuma resposta de negócio simulada ou integração
+paga nesta rodada. A fixture criou somente tenants/identidades/contato fictícios.
+
+- 18 casos locais aprovados; cinco parciais, sem falha funcional observada nos
+  caminhos concluídos. M01/M03/M14 tiveram confirmações pela API e ainda precisam
+  dos formulários de ativação/recuperação/aceite na UI. M04 não injetou resposta
+  atrasada durante troca de contexto. M22 cobriu erro e retomada de leitura,
+  faltando offline/perda da resposta de gravação.
+- Cadastro, foto privada, agenda, bloqueio e conflito, solicitação, reserva com
+  prévia, alteração, confirmação, disputa pela última unidade, comunicação em ação
+  manual e cancelamento demonstrados. Desativação de membro com sessão aberta,
+  menor permissão, marca, suporte, exportação ZIP e encerramento com desistência
+  também passaram nos caminhos registrados.
+- Em 390×844 foram exercitados login/contexto, categoria, bloqueio/liberação,
+  reserva confirmada/cancelada, prévia da marca e teclado. Não houve aparelho físico.
+- API, Vite e worker permanecem ativos; a sessão fictícia foi revogada. Reservas
+  de teste canceladas, bloqueios liberados, suporte revogado e operador desabilitado,
+  marca restaurada, encerramento retirado e assistente pausado. Credenciais não
+  versionadas; não houve mudança de código nem repetição dos gates amplos.
+- [Relatório, capturas e manifesto da massa](https://github.com/luizreboucas/agente_pousada/blob/main/docs/resultados-testes-locais-2026-12-03.md).
+  Próximo passo: concluir os cinco casos parciais e liberar os oito testes externos.
+  Atendimento real e G1 seguem sem aceite; não houve deploy.
