@@ -36,3 +36,8 @@ O Runner funciona por **subpasta**. Há cenários alternativos, como aceitar ou 
 A coleção contém 187 requisições sobre 111 combinações distintas de método e rota. Para cada requisição foram conferidos o método, o caminho e os parâmetros com o OpenAPI, e para os casos positivos também o esquema do corpo. O SDK do Postman carregou a coleção e os scripts de todas as requisições passaram na verificação de sintaxe.
 
 No Newman, 138 casos distintos passaram contra a API local com PostgreSQL e dados fictícios, incluindo todos os 63 cenários de FE-004. Foram exercitados isolamento entre empresas, revogação da sessão, nota com replay, conflito de controle, upload, marca, suporte e revogação, download de ZIP e encerramento com desistência. A publicação e busca vetorial completas, a simulação com LLM e os envios pelo WhatsApp ficaram para execução com os respectivos serviços configurados.
+
+
+Atualização de 05/12/2026: snapshot OpenAPI sincronizado com a API para incluir
+`huggingface` no enum de provedor de embeddings (BASE-273/0081). Demais contratos
+preservados; tipos TypeScript regenerados.

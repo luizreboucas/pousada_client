@@ -4701,7 +4701,7 @@ export interface components {
          * EmbeddingProviderKind
          * @enum {string}
          */
-        EmbeddingProviderKind: "openai";
+        EmbeddingProviderKind: "openai" | "huggingface";
         /**
          * EventStatus
          * @enum {string}

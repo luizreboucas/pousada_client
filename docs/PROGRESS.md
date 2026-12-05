@@ -341,3 +341,28 @@ Mesmas cenas e pendências, oito capítulos, 4min40, H.264, 1366×858, 4,85MiB.
 Zero streams de áudio, decode integral e quadros de legenda conferidos.
 [Assistir à versão atual](https://github.com/luizreboucas/agente_pousada/blob/main/docs/video-demonstracao-piloto.md).
 Sem alteração de produto, nova suíte de código, mudança de aceite ou deploy.
+
+
+## Embeddings locais e bootstrap do primeiro documento — 05/12/2026
+
+Durante a prova real da API/Hermes/E5 local, o primeiro documento pronto ficava
+impedido de publicar porque a UI exigia active_index_ready mesmo sem índice ACTIVE.
+A guarda agora exige essa prova somente quando active_index_id existe, conservando
+permissão, confirmação humana, estado pronto e bloqueio de índice ativo incompleto.
+Três cenários de regressão cobrem bootstrap, ACTIVE incompleto e ACTIVE pronto.
+
+Snapshot OpenAPI e TS regenerados: somente providerhuggingface acrescentado ao enum.
+`npm run check` aprovou tipagem,lint,39 testes ebuild. A prova por Playwright usou API,
+PostgreSQL,worker,Chroma,encoder E5 eHermes reais, sem respostas interceptadas: publicação
+inicial, busca equivalente, resposta14h com fonte, retirada/encaminhamento e nova FAQ
+fictícia publicada com resposta10h. Atendimento manteve-se pausado; sem WhatsApp ou deploy.
+[Documentação/evidências da API](https://github.com/luizreboucas/agente_pousada/blob/main/docs/embeddings-locais.md).
+
+Modelo/serviço/ingestão pertencem ao backend. Constituição não exigiu mudança.
+Descoberta secundária: botãoPublicar ainda aparece no documento retirado, embora o
+servidor recuse documento inativo; melhoria para priorização. Sem expansão deste marco.
+Próximo passo: commit/push normal e conferir remoto; sessão do cliente com materiais
+reais ainda depende das liberações registradas no piloto.
+
+API deste marco publicada e remoto confirmado em`54e00ac6`; o perfil local e a
+FAQ fictícia estão disponíveis para continuar os testes do assistente pausado.

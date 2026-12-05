@@ -18935,7 +18935,8 @@
       "EmbeddingProviderKind": {
         "type": "string",
         "enum": [
-          "openai"
+          "openai",
+          "huggingface"
         ],
         "title": "EmbeddingProviderKind"
       },
