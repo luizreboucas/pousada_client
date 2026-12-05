@@ -44,8 +44,8 @@ reservas exigem contato fictício existente, que o seed padrão da API não cria
 A [rodada executada em 03/12](https://github.com/luizreboucas/agente_pousada/blob/main/docs/resultados-testes-locais-2026-12-03.md)
 registra 18 casos locais aprovados, cinco parciais e os bloqueios de integrações,
 com fixture fictícia e evidências das telas e da API reais.
-O [vídeo do piloto sem voz e com legendas](https://github.com/luizreboucas/agente_pousada/blob/main/docs/video-demonstracao-piloto.md)
-mostra a aplicação real, e-mail local no Mailpit e as pendências para o aceite.
+O [vídeo atual da Pousada Jardim das Águas](https://github.com/luizreboucas/agente_pousada/blob/main/docs/video-demonstracao-jardim-das-aguas.md)
+mostra catálogo, reserva humana e assistente com fontes reais; sem voz, com as pendências da Twilio/WhatsApp e do aceite em vermelho.
 Cada etapa é registrada em commit na `main` e enviada ao remoto
 `https://github.com/luizreboucas/pousada_client.git`, conforme autorização do responsável.
 

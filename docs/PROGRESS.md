@@ -366,3 +366,21 @@ reais ainda depende das liberações registradas no piloto.
 
 API deste marco publicada e remoto confirmado em`54e00ac6`; o perfil local e a
 FAQ fictícia estão disponíveis para continuar os testes do assistente pausado.
+
+## Vídeo da pousada fictícia Jardim das Águas — 05/12/2026
+
+Nova massa de demonstração isolada no backend: chalé com tarifa de R$ 320,
+reserva humana confirmada, guia em português publicado e três respostas reais do
+Hermes com fonte. Gravação da UI real em 3min42, seis capítulos, sem áudio, com
+legendas e avisos de pendência em vermelho: configuração Twilio/WhatsApp e
+materiais/aceite da cliente. Resposta e fonte ficaram juntas na tomada final;
+nenhuma conversa WhatsApp simulada.
+[Vídeo atual e evidências](https://github.com/luizreboucas/agente_pousada/blob/main/docs/video-demonstracao-jardim-das-aguas.md).
+
+Tenant por CLI, ativação/recuperação pelo Mailpit e contato puro por factory/mapper;
+demais operações filmadas pela UI. Massa e acesso local privado disponíveis para
+demonstração. Uma tomada de busca avulsa retornou ao login e foi excluída, com
+causa não investigada; o vídeo não fecha cenários de sessão/falhas ou G1.
+Sem mudança de código, novo teste amplo ou deploy. SHA do vídeo e revisão de mídia
+ficam na documentação da API, publicada e com remoto confirmado em `b94dc66b`.
+Próximo passo: configurar Twilio/WhatsApp e concluir o aceite com os materiais reais.
